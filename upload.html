@@ -36,6 +36,9 @@
     .mstats { display: flex; flex-wrap: wrap; gap: 12px; }
     .mstat { background: var(--panel); border: 1px solid var(--border, #e3e3e3); border-radius: 12px; padding: 14px 18px; min-width: 130px; }
     .mnum { font-size: 30px; font-weight: 800; }
+    .mpager { display: flex; flex-wrap: wrap; gap: 6px; max-width: 760px; }
+    .mpager button { padding: 6px 12px; min-width: 40px; }
+    .mpager .mcur { background: var(--brand, #1aa385); color: #fff; opacity: 1; }
     .mtable { border-collapse: collapse; width: 100%; max-width: 760px; }
     .mtable th, .mtable td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border, #e3e3e3); }
     .error { color: var(--danger); font-weight: 600; }
@@ -1376,13 +1379,18 @@ $('sheetsBtn2').addEventListener('click', () => makeSheets(2));
 
 // ---------------------------------------------------------------------------
 // Members: big numbers + the newest sign-ups (supabase/phase32-member-stats.sql). Admins only.
+// The list shows 25 per page, newest first, with page buttons (Nancy, 2026-11-22: watch people coming back).
+const M_PER_PAGE = 25;
+const M_MAX = 500; // the most the lookup returns; past 500 members, older pages need an "offset" in phase32.
+let mRows = [];
+let mPage = 0;
 async function loadMembers() {
   $('mStats').innerHTML = '<p class="muted">Loading…</p>';
   $('mList').innerHTML = '';
   let s, rows;
   try {
     [s] = await rpc('admin_member_stats', {});
-    rows = await rpc('admin_newest_members', { max_results: 50 });
+    rows = await rpc('admin_newest_members', { max_results: M_MAX });
   } catch (e) {
     $('mStats').innerHTML = `<p class="muted"><b>Couldn't load the member numbers:</b> ${esc(e.message)}. If it says the function doesn't exist, ask Claude for the phase 32 paste.</p>`;
     return;
@@ -1397,13 +1405,41 @@ async function loadMembers() {
     box(n(s.passport_waiting), 'want Passport'),
     box(n(s.lens_waiting), 'want Lens'),
   ].join('') + (Number(s.banned) ? `<p class="muted" style="width:100%;margin:4px 0 0">${n(s.banned)} banned (not counted).</p>` : '');
-  const when = (d) => new Date(d).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
-  $('mList').innerHTML = rows.length
-    ? `<table class="mtable"><tr><th>Member</th><th>Joined</th><th>Live stories</th></tr>${rows
-        .map((r) => `<tr><td><b>@${esc(r.username)}</b>${r.display_name ? ` <span class="muted">${esc(r.display_name)}</span>` : ''}${r.status === 'banned' ? ' <span class="muted">(banned)</span>' : ''}</td><td>${when(r.joined)}</td><td>${n(r.stories)}</td></tr>`)
-        .join('')}</table>`
-    : '<p class="muted">No members yet.</p>';
+  mRows = rows || [];
+  mPage = 0;
+  showMembersPage();
 }
+function showMembersPage() {
+  const n = (v) => Number(v || 0).toLocaleString();
+  const when = (d) => new Date(d).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+  if (!mRows.length) {
+    $('mList').innerHTML = '<p class="muted">No members yet.</p>';
+    return;
+  }
+  const pages = Math.ceil(mRows.length / M_PER_PAGE);
+  mPage = Math.min(Math.max(mPage, 0), pages - 1);
+  const first = mPage * M_PER_PAGE;
+  const shown = mRows.slice(first, first + M_PER_PAGE);
+  const table = `<table class="mtable"><tr><th>Member</th><th>Joined</th><th>Live stories</th></tr>${shown
+    .map((r) => `<tr><td><b>@${esc(r.username)}</b>${r.display_name ? ` <span class="muted">${esc(r.display_name)}</span>` : ''}${r.status === 'banned' ? ' <span class="muted">(banned)</span>' : ''}</td><td>${when(r.joined)}</td><td>${n(r.stories)}</td></tr>`)
+    .join('')}</table>`;
+  let pager = `<p class="muted" style="margin:10px 0 6px">Showing ${n(first + 1)}–${n(first + shown.length)} of ${n(mRows.length)}${mRows.length >= M_MAX ? ' newest' : ''}</p>`;
+  if (pages > 1) {
+    const btn = (label, page, on = true, current = false) =>
+      `<button class="alt mpage${current ? ' mcur' : ''}" data-page="${page}"${on && !current ? '' : ' disabled'}>${label}</button>`;
+    const nums = [];
+    for (let p = 0; p < pages; p++) nums.push(btn(String(p + 1), p, true, p === mPage));
+    pager += `<div class="mpager">${btn('‹ Newer', mPage - 1, mPage > 0)}${nums.join('')}${btn('Older ›', mPage + 1, mPage < pages - 1)}</div>`;
+  }
+  $('mList').innerHTML = table + pager;
+}
+$('mList').addEventListener('click', (e) => {
+  const b = e.target.closest('button.mpage');
+  if (!b || b.disabled) return;
+  mPage = Number(b.dataset.page);
+  showMembersPage();
+  $('members').scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
 $('mRefresh').addEventListener('click', loadMembers);
 
 // ---------------------------------------------------------------------------
