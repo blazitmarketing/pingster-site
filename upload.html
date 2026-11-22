@@ -154,6 +154,7 @@
     <button class="tab" data-tab="suggest">Suggested moves</button>
     <button class="tab" data-tab="cats">Categories</button>
     <button class="tab" data-tab="members">Members</button>
+    <button class="tab" data-tab="views">Most viewed</button>
   </nav>
   <span class="who" id="who"></span>
   <button class="alt hidden" id="signOut">Sign out</button>
@@ -237,6 +238,15 @@
     <button class="alt" id="mRefresh">Refresh</button>
   </div>
   <div id="mList"></div>
+</section>
+
+<section id="views" class="hidden">
+  <p class="muted" style="margin:0 0 12px">The stories opened most often (one view per person per day; opening your own story doesn't count). Only you can see this: it's never shown in the app. For finding trending stories for future Hunts.</p>
+  <div class="sghead" style="margin:0 0 8px">
+    <b style="flex:1">Most viewed stories</b>
+    <button class="alt" id="vRefresh">Refresh</button>
+  </div>
+  <div id="vList"></div>
 </section>
 
 <section id="cats" class="hidden">
@@ -894,8 +904,10 @@ document.querySelectorAll('#tabs .tab').forEach((b) => b.addEventListener('click
   $('suggest').classList.toggle('hidden', b.dataset.tab !== 'suggest');
   $('cats').classList.toggle('hidden', b.dataset.tab !== 'cats');
   $('members').classList.toggle('hidden', b.dataset.tab !== 'members');
+  $('views').classList.toggle('hidden', b.dataset.tab !== 'views');
   if (b.dataset.tab === 'app') map?.invalidateSize();
   else if (b.dataset.tab === 'members') loadMembers();
+  else if (b.dataset.tab === 'views') loadMostViewed();
   else if (b.dataset.tab === 'suggest') loadSuggestions();
   else if (b.dataset.tab === 'cats') loadCatSuggestions();
   else if (!review.loaded) loadReview();
@@ -1441,6 +1453,27 @@ $('mList').addEventListener('click', (e) => {
   $('members').scrollIntoView({ behavior: 'smooth', block: 'start' });
 });
 $('mRefresh').addEventListener('click', loadMembers);
+
+// ---------------------------------------------------------------------------
+// Most viewed: stories opened most often (supabase/phase34-story-views.sql). Admins only; never shown in the app.
+async function loadMostViewed() {
+  $('vList').innerHTML = '<p class="muted">Loading…</p>';
+  let rows;
+  try {
+    rows = await rpc('admin_most_viewed', { max_results: 100 });
+  } catch (e) {
+    $('vList').innerHTML = `<p class="muted"><b>Couldn't load the view counts:</b> ${esc(e.message)}. If it says the function doesn't exist, ask Claude for the phase 34 paste.</p>`;
+    return;
+  }
+  const n = (v) => Number(v || 0).toLocaleString();
+  const when = (d) => new Date(d).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+  $('vList').innerHTML = rows.length
+    ? `<table class="mtable"><tr><th>#</th><th>Story</th><th>Posted by</th><th>Views</th><th>Last viewed</th></tr>${rows
+        .map((r, i) => `<tr><td>${i + 1}</td><td><b>${esc(r.place_name || 'A spot on the map')}</b></td><td>@${esc(r.username)}</td><td>${n(r.views)}</td><td>${when(r.last_viewed_at)}</td></tr>`)
+        .join('')}</table>`
+    : '<p class="muted">No views yet. Counting starts once the app update with view counting is on people’s phones.</p>';
+}
+$('vRefresh').addEventListener('click', loadMostViewed);
 
 // ---------------------------------------------------------------------------
 // Categories: Claude's suggestions (category_suggestions), grouped by category. Approving writes
