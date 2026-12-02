@@ -13,7 +13,11 @@
   <script>
     // Older account emails sent people here with sign-in details after a "#" or "?".
     // Pass those straight to the confirmation page so the links keep working.
-    if (location.hash || location.search) location.replace('confirmed.html' + location.search + location.hash);
+    // ONLY for real sign-in details (2026-12-02): Facebook/Instagram ads add "?fbclid=...", and every ad visitor
+    // was being sent to "You're confirmed!" instead of this page with the download buttons.
+    if (/(^|[#?&])(access_token|refresh_token|code|token_hash|error|error_code|error_description)=/.test(location.search + location.hash)) {
+      location.replace('confirmed.html' + location.search + location.hash);
+    }
   </script>
   <style>
     :root {
@@ -41,6 +45,12 @@
     .store .small { font-size: 11px; letter-spacing: .3px; opacity: .85; }
     .store .name { font-size: 21px; font-weight: 700; line-height: 1.1; }
     a.store:hover { background: #000; }
+    a.store.big { min-width: 260px; padding: 12px 26px 13px; align-items: center; text-align: center; box-shadow: 0 8px 22px rgba(0,0,0,.25); }
+    a.store.big .small { font-size: 13px; }
+    a.store.big .name { font-size: 28px; }
+    .other { margin: 12px 0 0; font-size: 15px; color: #fff; opacity: .95; }
+    .other a { color: #fff; font-weight: 700; }
+    .hidden { display: none; }
     main { max-width: 960px; margin: 0 auto; padding: 40px 16px 24px; }
     .intro { text-align: center; max-width: 640px; margin: 0 auto 32px; font-size: 19px; color: var(--muted); }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
@@ -63,13 +73,31 @@
     <p class="slogan">See, Tap, Experience those stories with Pingster.</p>
     <!-- Pingster went live on Google Play 2026-11-27. -->
     <div class="soon">
-      <a class="store" href="https://apps.apple.com/us/app/pingster-photo-sharing-gps/id6836102845" aria-label="Download Pingster on the App Store">
+      <a class="store" id="appStore" href="https://apps.apple.com/us/app/pingster-photo-sharing-gps/id6836102845" aria-label="Download Pingster on the App Store">
         <span class="small">Download on the</span><span class="name">App Store</span>
       </a>
-      <a class="store" href="https://play.google.com/store/apps/details?id=com.pingsterapp.app" aria-label="Get Pingster on Google Play">
+      <a class="store" id="googlePlay" href="https://play.google.com/store/apps/details?id=com.pingsterapp.app" aria-label="Get Pingster on Google Play">
         <span class="small">Get it on</span><span class="name">Google Play</span>
       </a>
     </div>
+    <p class="other hidden" id="otherStore"></p>
+    <script>
+      // On a phone, show just that phone's store, big (Nancy, 2026-12-02: fewer steps for ad visitors).
+      // The other store stays one small link below. Computers see both buttons as before.
+      (function () {
+        var ua = navigator.userAgent || '';
+        var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        var android = /Android/.test(ua);
+        if (!ios && !android) return;
+        var main = document.getElementById(ios ? 'appStore' : 'googlePlay');
+        var other = document.getElementById(ios ? 'googlePlay' : 'appStore');
+        main.classList.add('big');
+        other.style.display = 'none';
+        var note = document.getElementById('otherStore');
+        note.innerHTML = 'Free. Also on <a href="' + other.href + '">' + (ios ? 'Google Play' : 'the App Store') + '</a>.';
+        note.classList.remove('hidden');
+      })();
+    </script>
   </header>
 
   <main>
