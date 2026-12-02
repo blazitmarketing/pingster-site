@@ -42,6 +42,12 @@
     .mtable { border-collapse: collapse; width: 100%; max-width: 760px; }
     .mtable th, .mtable td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border, #e3e3e3); }
     .error { color: var(--danger); font-weight: 600; }
+    .rtable { max-width: 1000px; }
+    .rtable td { vertical-align: middle; }
+    .rthumb { width: 84px; height: 84px; border-radius: 8px; object-fit: cover; background: var(--brand-light); cursor: zoom-in; display: block; }
+    .rbadge { display: inline-block; border-radius: 10px; padding: 2px 9px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+    .rwho { background: none; border: 0; padding: 0; color: var(--brand-dark); font-weight: 700; cursor: pointer; font-size: inherit; }
+    .rwho:hover { text-decoration: underline; }
 
     #signin { max-width: 380px; margin: 60px auto; padding: 0 16px; }
     #signin h1 { font-size: 22px; }
@@ -155,6 +161,7 @@
     <button class="tab" data-tab="cats">Categories</button>
     <button class="tab" data-tab="members">Members</button>
     <button class="tab" data-tab="views">Most viewed</button>
+    <button class="tab" data-tab="recent">Recent uploads</button>
   </nav>
   <span class="who" id="who"></span>
   <button class="alt hidden" id="signOut">Sign out</button>
@@ -247,6 +254,16 @@
     <button class="alt" id="vRefresh">Refresh</button>
   </div>
   <div id="vList"></div>
+</section>
+
+<section id="recent" class="hidden">
+  <p class="muted" style="margin:0 0 12px">Everything uploaded, newest first, whatever its status. Click a name to see only that person's uploads; click a picture to see it full size. Only admins can see this.</p>
+  <div class="sghead" style="margin:0 0 8px">
+    <b style="flex:1" id="rcTitle">Recent uploads</b>
+    <button class="alt hidden" id="rcAll">Show everyone</button>
+    <button class="alt" id="rcRefresh">Refresh</button>
+  </div>
+  <div id="rcList"></div>
 </section>
 
 <section id="cats" class="hidden">
@@ -905,7 +922,9 @@ document.querySelectorAll('#tabs .tab').forEach((b) => b.addEventListener('click
   $('cats').classList.toggle('hidden', b.dataset.tab !== 'cats');
   $('members').classList.toggle('hidden', b.dataset.tab !== 'members');
   $('views').classList.toggle('hidden', b.dataset.tab !== 'views');
+  $('recent').classList.toggle('hidden', b.dataset.tab !== 'recent');
   if (b.dataset.tab === 'app') map?.invalidateSize();
+  else if (b.dataset.tab === 'recent') loadRecent();
   else if (b.dataset.tab === 'members') loadMembers();
   else if (b.dataset.tab === 'views') loadMostViewed();
   else if (b.dataset.tab === 'suggest') loadSuggestions();
@@ -1474,6 +1493,91 @@ async function loadMostViewed() {
     : '<p class="muted">No views yet. Counting starts once the app update with view counting is on people’s phones.</p>';
 }
 $('vRefresh').addEventListener('click', loadMostViewed);
+
+// ---------------------------------------------------------------------------
+// Recent uploads (Nancy, 2026-12-02; supabase/phase40-most-recent.sql): everything uploaded, newest first, any
+// status, so approved photos don't disappear into "no man's land". Same list as Profile > Recent uploads in the app.
+const recent = { person: null, rows: [], urls: {} };
+const R_STATUS = {
+  pending: ['Waiting', '#8A5A00', '#FFF3D6'], public: ['Approved', '#1E6B34', '#E3F5E8'], private: ['Private', '#555', '#eee'],
+  hidden: ['Hidden (reported)', '#B3261E', '#FDECEC'], removed: ['Removed', '#B3261E', '#FDECEC'],
+};
+function openBig(path) {
+  if (!path) return;
+  bigUrl(path).then((u) => window.open(u, '_blank', 'noopener'), () => {});
+}
+async function loadRecent() {
+  $('rcList').innerHTML = '<p class="muted">Loading…</p>';
+  $('rcTitle').textContent = recent.person ? 'Only @' + recent.person.username : 'Recent uploads';
+  $('rcAll').classList.toggle('hidden', !recent.person);
+  try {
+    recent.rows = await rpc('admin_recent_uploads', { max_results: 300, person: recent.person ? recent.person.id : null });
+  } catch (e) {
+    $('rcList').innerHTML = '<p class="muted"><b>Couldn\'t load uploads:</b> ' + esc(e.message) + '</p>';
+    return;
+  }
+  const when = (d) => new Date(d).toLocaleString(undefined, { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+  const rows = recent.rows;
+  $('rcList').innerHTML = rows.length
+    ? '<p class="muted" style="margin:0 0 8px">' + rows.length + (rows.length >= 300 ? ' (the newest 300)' : '') + ' uploads</p>' +
+      '<table class="mtable rtable"><tr><th></th><th>Status</th><th>Place</th><th>Posted by</th><th>Uploaded</th><th></th></tr>' +
+      rows.map((r) => {
+        const st = R_STATUS[r.status] || R_STATUS.public;
+        const where = [r.town, r.region_code || r.region, r.country].filter(Boolean).join(' • ');
+        const big = r.media_type === 'photo' ? r.media_path : (r.thumb_path || '');
+        const action = r.status === 'pending' ? '<span class="muted">Waiting for approval</span>'
+          : r.status === 'removed' ? '' : '<button class="alt" data-remove="1">Remove…</button>';
+        return '<tr data-id="' + esc(r.id) + '">' +
+          '<td><div class="rthumb" data-big="' + esc(big) + '" title="See it full size"></div></td>' +
+          '<td><span class="rbadge" style="color:' + st[1] + ';background:' + st[2] + '">' + st[0] + '</span>' +
+            (r.visibility === 'me' ? '<br><span class="muted">🔒 Just me</span>' : '') +
+            (r.media_type === 'video' ? '<br><span class="muted">▶ Video</span>' : '') + '</td>' +
+          '<td><b>' + esc(r.place_name || 'No place name') + '</b>' + (where ? '<br><span class="muted">' + esc(where) + '</span>' : '') + '</td>' +
+          '<td><button class="rwho" data-person="' + esc(r.author_id) + '" data-name="' + esc(r.username) + '">@' + esc(r.username) + '</button></td>' +
+          '<td>' + when(r.created_at) + '</td>' +
+          '<td>' + action + '</td></tr>';
+      }).join('') + '</table>'
+    : '<p class="muted">No uploads yet.</p>';
+  $('rcList').querySelectorAll('.rwho').forEach((b) => b.addEventListener('click', () => {
+    if (recent.person && recent.person.id === b.dataset.person) return;
+    recent.person = { id: b.dataset.person, username: b.dataset.name };
+    loadRecent();
+  }));
+  $('rcList').querySelectorAll('[data-remove]').forEach((b) => b.addEventListener('click', async () => {
+    const tr = b.closest('tr'), r = recent.rows.find((x) => x.id === tr.dataset.id);
+    if (!r || !(await ask('Remove "' + (r.place_name || 'this photo') + '" by @' + r.username + '? It will be taken off the map for everyone.'))) return;
+    b.disabled = true; b.textContent = 'Removing…';
+    try {
+      await rpc('moderate', { kind: 'post', target: r.id, decision: 'remove', note: 'desktop recent uploads' });
+      r.status = 'removed';
+      tr.children[1].innerHTML = '<span class="rbadge" style="color:#B3261E;background:#FDECEC">Removed</span>';
+      b.remove();
+    } catch (e) {
+      b.disabled = false; b.textContent = 'Remove…';
+      tell('Couldn\'t remove it: ' + e.message);
+    }
+  }));
+  $('rcList').querySelectorAll('.rthumb').forEach((d) => d.addEventListener('click', () => openBig(d.dataset.big)));
+  // Small pictures, 100 links at a time.
+  const need = [...new Set(rows.map((r) => r.thumb_path || r.media_path).filter((x) => x && !recent.urls[x]))];
+  for (let i = 0; i < need.length; i += 100) {
+    try {
+      const got = await api('/storage/v1/object/sign/uploads', { method: 'POST', json: { expiresIn: 3600, paths: need.slice(i, i + 100) } });
+      for (const g of got || []) if (g.signedURL) recent.urls[g.path] = SUPABASE_URL + '/storage/v1' + g.signedURL;
+    } catch { /* pictures just stay blank */ }
+  }
+  for (const r of rows) {
+    const url = recent.urls[r.thumb_path || r.media_path];
+    const cell = url && $('rcList').querySelector('tr[data-id="' + r.id + '"] .rthumb');
+    if (!cell) continue;
+    const img = document.createElement('img');
+    img.className = 'rthumb'; img.src = url; img.alt = ''; img.loading = 'lazy'; img.title = 'See it full size';
+    img.addEventListener('click', () => openBig(cell.dataset.big));
+    cell.replaceWith(img);
+  }
+}
+$('rcRefresh').addEventListener('click', loadRecent);
+$('rcAll').addEventListener('click', () => { recent.person = null; loadRecent(); });
 
 // ---------------------------------------------------------------------------
 // Categories: Claude's suggestions (category_suggestions), grouped by category. Approving writes
