@@ -1421,7 +1421,8 @@ async function loadMembers() {
   let s, rows;
   try {
     [s] = await rpc('admin_member_stats', {});
-    rows = await rpc('admin_newest_members', { max_results: M_MAX });
+    // Phone (iPhone/Android) and sign-in method come from phase 44 (Nancy, 2026-12-14); older lookup as a fallback.
+    rows = await rpc('admin_members_phones', { max_results: M_MAX }).catch(() => rpc('admin_newest_members', { max_results: M_MAX }));
   } catch (e) {
     $('mStats').innerHTML = `<p class="muted"><b>Couldn't load the member numbers:</b> ${esc(e.message)}. If it says the function doesn't exist, ask Claude for the phase 32 paste.</p>`;
     return;
@@ -1451,8 +1452,11 @@ function showMembersPage() {
   mPage = Math.min(Math.max(mPage, 0), pages - 1);
   const first = mPage * M_PER_PAGE;
   const shown = mRows.slice(first, first + M_PER_PAGE);
-  const table = `<table class="mtable"><tr><th>Member</th><th>Joined</th><th>Live stories</th></tr>${shown
-    .map((r) => `<tr><td><b>@${esc(r.username)}</b>${r.display_name ? ` <span class="muted">${esc(r.display_name)}</span>` : ''}${r.status === 'banned' ? ' <span class="muted">(banned)</span>' : ''}</td><td>${when(r.joined)}</td><td>${n(r.stories)}</td></tr>`)
+  const phone = (p) => (p === 'ios' ? 'iPhone' : p === 'android' ? 'Android' : '<span class="muted">not known yet</span>');
+  const how = (p) => ({ apple: 'Apple', google: 'Google', email: 'Email' })[p] || (p ? esc(p) : '');
+  const hasPhone = mRows.some((r) => 'platform' in r);
+  const table = `<table class="mtable"><tr><th>Member</th><th>Joined</th><th>Live stories</th>${hasPhone ? '<th>Phone</th><th>Signed in with</th>' : ''}</tr>${shown
+    .map((r) => `<tr><td><b>@${esc(r.username)}</b>${r.display_name ? ` <span class="muted">${esc(r.display_name)}</span>` : ''}${r.status === 'banned' ? ' <span class="muted">(banned)</span>' : ''}</td><td>${when(r.joined)}</td><td>${n(r.stories)}</td>${hasPhone ? `<td>${phone(r.platform)}</td><td>${how(r.signed_in_with)}</td>` : ''}</tr>`)
     .join('')}</table>`;
   let pager = `<p class="muted" style="margin:10px 0 6px">Showing ${n(first + 1)}–${n(first + shown.length)} of ${n(mRows.length)}${mRows.length >= M_MAX ? ' newest' : ''}</p>`;
   if (pages > 1) {
