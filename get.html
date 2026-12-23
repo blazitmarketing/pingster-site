@@ -7,58 +7,83 @@
   <title>Get Pingster</title>
   <link rel="icon" href="icon.png">
   <style>
-    body { margin: 0; font: 17px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; text-align: center;
-      padding: 40px 20px; color: #1B1F23; background: #fff; }
-    img.icon { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 2px 10px rgba(0,0,0,.15); }
-    h1 { font-size: 26px; margin: 16px 0 4px; }
-    p.tag { margin: 0 0 28px; color: #555; }
-    a.get { display: block; max-width: 340px; margin: 0 auto 14px; padding: 16px 20px; border-radius: 14px; background: #138A73;
-      color: #fff; font-size: 19px; font-weight: 700; text-decoration: none; }
-    a.other { color: #138A73; font-weight: 600; font-size: 15px; }
-    p.small { color: #777; font-size: 14px; margin-top: 22px; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #fff; color: #1B1F23; font: 17px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .wrap { max-width: 480px; margin: 0 auto; }
+    .hero { min-height: 520px; padding: 20px 20px 24px; display: flex; flex-direction: column; color: #fff;
+      background: linear-gradient(180deg, rgba(29,18,26,.3) 0%, rgba(29,18,26,0) 25%, rgba(29,18,26,.55) 52%, #1d121a 74%), #1d121a url(get-sunset.jpg) center top -105px / max(100%, 582px) auto no-repeat; }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 21px; font-weight: 700; }
+    .brand img { width: 44px; height: 44px; border-radius: 10px; }
+    .hero h1 { font-size: 34px; line-height: 1.12; letter-spacing: -.5px; margin: auto 0 8px; }
+    .hero p { margin: 0 0 18px; font-size: 18px; }
+    a.get { display: block; padding: 17px 20px; border-radius: 14px; background: #138A73; color: #fff; font-size: 20px; font-weight: 700;
+      text-align: center; text-decoration: none; }
+    .hero p.small { margin: 10px 0 0; font-size: 15px; text-align: center; }
+    main { padding: 28px 20px 36px; }
+    figure { margin: 0 0 28px; }
+    figure img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px; background: #E8F7F3; }
+    figcaption { margin-top: 10px; color: #4A555F; }
+    figcaption b { display: block; color: #1B1F23; font-size: 20px; }
+    .other { text-align: center; margin: 16px 0 0; }
+    .other a { color: #138A73; font-weight: 600; font-size: 15px; }
   </style>
 </head>
 <body>
-  <img class="icon" src="icon.png" alt="">
-  <h1>Pingster</h1>
-  <p class="tag">Every spot in the world has a story. Free.</p>
-  <a class="get" id="get" href="https://apps.apple.com/us/app/pingster-photo-sharing-gps/id6836102845">Get Pingster</a>
-  <p><a class="other" id="other" href="https://play.google.com/store/apps/details?id=com.pingsterapp.app">Google Play</a></p>
-  <p class="small" id="note"></p>
+  <div class="wrap">
+    <header class="hero">
+      <div class="brand"><img src="icon.png" alt="">Pingster</div>
+      <h1>Every spot in the world has a story.</h1>
+      <p>See photos right where they were taken, then go there yourself.</p>
+      <a class="get" href="https://apps.apple.com/us/app/pingster-photo-sharing-gps/id6836102845">Get Pingster free</a>
+      <p class="small" id="note">Free. Look around before you join.</p>
+    </header>
+    <main>
+      <figure>
+        <img src="get-bogs.jpg" alt="Cranberry bogs in Foxboro, Massachusetts" width="800" height="685">
+        <figcaption><b>Find hidden gems nearby</b>Cranberry bogs in Foxboro, shared on Pingster.</figcaption>
+      </figure>
+      <figure>
+        <img src="get-map.jpg" alt="The Pingster map with story pins" width="700" height="796" loading="lazy">
+        <figcaption><b>Every story is on the map</b>Tap one, then get directions to the exact spot.</figcaption>
+      </figure>
+      <figure>
+        <img src="get-petra.jpg" alt="The Siq in Petra, Jordan" width="900" height="812" loading="lazy">
+        <figcaption><b>Share the places you love</b>Pin your own photos to the spot, close to home or as far away as Petra.</figcaption>
+      </figure>
+      <a class="get" href="https://apps.apple.com/us/app/pingster-photo-sharing-gps/id6836102845">Get Pingster free</a>
+      <p class="other"><a id="other" href="https://play.google.com/store/apps/details?id=com.pingsterapp.app">Google Play</a></p>
+    </main>
+  </div>
   <script>
-    // pingsterapp.com/get: the link for ads (Nancy, 2026-12-14). Sends each phone to its own store.
-    // 2026-12-16: Dec 15 had ~65 ad taps but only ~8 iPhones reached the App Store app. Inside the Facebook/Instagram
-    // app, the old version opened the store's WEB page in Facebook's own browser (one more screen to get through, and
-    // Apple doesn't count those visits). Now it opens the App Store / Play Store APP itself (itms-apps:// on iPhone,
-    // market intent on Android), and shows a big "Get" button in case a phone blocks the automatic jump.
+    // pingsterapp.com/get: the link for ads. Sends each phone to its own store app (itms-apps:// on iPhone, market intent
+    // on Android). Facebook often blocks the automatic jump, so the page itself has to make people want to tap.
+    // Add ?preview to look at the page without jumping to a store.
     (function () {
       var ID = '6836102845', PKG = 'com.pingsterapp.app';
       var webApple = 'https://apps.apple.com/us/app/pingster-photo-sharing-gps/id' + ID;
       var webPlay = 'https://play.google.com/store/apps/details?id=' + PKG;
+      var preview = /[?&]preview\b/.test(location.search);
       var ua = navigator.userAgent || '';
       var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
       var android = /Android/.test(ua);
-      var get = document.getElementById('get'), other = document.getElementById('other');
+      var other = document.getElementById('other'), href;
       if (ios) {
-        get.textContent = 'Get it on the App Store';
-        get.href = 'itms-apps://apps.apple.com/app/id' + ID;
-        other.style.display = 'none';
+        href = 'itms-apps://apps.apple.com/app/id' + ID;
+        other.parentNode.style.display = 'none';
       } else if (android) {
-        get.textContent = 'Get it on Google Play';
         // Opens the Play Store app; if it can't, the browser goes to the Play web page instead.
-        get.href = 'intent://details?id=' + PKG + '#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=' +
+        href = 'intent://details?id=' + PKG + '#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=' +
           encodeURIComponent(webPlay) + ';end';
         other.textContent = 'App Store (iPhone)';
         other.href = webApple;
       } else {
         // Computers: the homepage has both store buttons and the video.
-        location.replace('./');
+        if (!preview) location.replace('./');
         return;
       }
-      document.getElementById('note').textContent = 'Opening the store… If nothing happens, tap the button.';
-      // Try right away. If a phone blocks the automatic jump, this page stays with the big button (a tap always works).
+      document.querySelectorAll('a.get').forEach(function (a) { a.href = href; });
       // No timed fallback to the web page: on iPhone it could cancel the "Open in App Store?" question mid-way.
-      location.href = get.href;
+      if (!preview) location.href = href;
     })();
   </script>
 </body>
