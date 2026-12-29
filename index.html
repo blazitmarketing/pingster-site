@@ -30,16 +30,21 @@
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     a { color: var(--brand-dark); }
-    .hero { position: relative; overflow: hidden; text-align: center; padding: 56px 16px 48px;
-            background: linear-gradient(180deg, #43CD99 0%, #66DF75 100%); color: #fff; }
-    .cloud { position: absolute; background: rgba(255,255,255,.28); border-radius: 60px; }
-    .cloud.a { width: 160px; height: 48px; top: 40px; left: -30px; }
-    .cloud.b { width: 120px; height: 38px; top: 110px; right: -20px; }
-    .icon { width: 120px; height: 120px; border-radius: 28px; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
-    h1 { font-size: 46px; line-height: 1.05; margin: 18px 0 6px; letter-spacing: -1px; }
-    .tag { font-size: 21px; margin: 0 auto; max-width: 520px; opacity: .95; }
-    .slogan { font-size: 17px; font-weight: 600; margin: 8px auto 0; max-width: 520px; opacity: .9; }
-    .soon { display: inline-flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 28px; }
+    .photos { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 250px 250px; gap: 6px; }
+    .photos figure { position: relative; margin: 0; overflow: hidden; background: #2A3A36; }
+    .photos img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .photos figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 30px 14px 10px; color: #fff; font-size: 14px; font-weight: 600;
+      background: linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.65)); }
+    .photos .lead { grid-row: 1 / 3; }
+    .photos .lead::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,25,22,.6) 0%, rgba(10,25,22,.35) 45%, rgba(10,25,22,0) 70%, rgba(10,25,22,.35) 100%); }
+    .title { position: absolute; z-index: 1; top: 0; left: 0; right: 0; padding: 32px 36px; color: #fff; }
+    .title .name { display: flex; align-items: center; gap: 12px; font-size: 26px; font-weight: 800; }
+    .title .name img { width: 54px; height: 54px; border-radius: 13px; }
+    h1 { font-size: 46px; line-height: 1.08; margin: 22px 0 10px; letter-spacing: -1px; max-width: 560px; text-wrap: balance; }
+    .slogan { font-size: 19px; font-weight: 600; margin: 0; max-width: 520px; }
+    .photos .lead figcaption { z-index: 1; background: none; padding-left: 36px; }
+    .get { text-align: center; padding: 0 16px 26px; color: #fff; background: linear-gradient(90deg, #138A73, #1C9A72); }
+    .soon { display: inline-flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 26px; }
     .store { display: inline-flex; flex-direction: column; align-items: flex-start; min-width: 170px; background: #111; color: #fff;
              padding: 8px 18px 9px; border-radius: 12px; text-decoration: none; text-align: left; border: 1px solid rgba(255,255,255,.35); }
     .store .small { font-size: 11px; letter-spacing: .3px; opacity: .85; }
@@ -53,7 +58,7 @@
     .hidden { display: none; }
     main { max-width: 960px; margin: 0 auto; padding: 40px 16px 24px; }
     .intro { text-align: center; max-width: 640px; margin: 0 auto 32px; font-size: 19px; color: var(--muted); }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 22px; }
     .card .big { font-size: 13px; font-weight: 800; letter-spacing: 1.5px; color: var(--brand-dark); }
     .card h2 { font-size: 20px; margin: 4px 0 6px; }
@@ -62,15 +67,46 @@
     .safe { margin: 32px auto 0; max-width: 640px; text-align: center; background: var(--brand-light); border-radius: 16px; padding: 20px; }
     footer { text-align: center; padding: 28px 16px 40px; color: var(--muted); font-size: 15px; }
     footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: center; margin-bottom: 10px; }
+    .story { margin: 48px 0 0; }
+    .story h2, .why h2 { font-size: 30px; line-height: 1.15; margin: 0 0 8px; letter-spacing: -.4px; }
+    .story > p { margin: 0 0 20px; max-width: 700px; color: var(--muted); }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .steps figure { margin: 0; }
+    .steps img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; border-radius: 14px; }
+    .steps figcaption { margin-top: 8px; font-size: 16px; color: var(--muted); }
+    .steps b { display: block; color: var(--text); font-size: 18px; }
+    .why { margin: 48px 0 0; padding: 32px; background: var(--brand-light); border-radius: 18px; }
+    .why p { margin: 0 0 12px; max-width: 720px; }
+    .why .by { margin: 0; font-weight: 700; }
+    @media (max-width: 760px) {
+      .photos { grid-template-columns: repeat(4, 1fr); grid-template-rows: 300px 84px; gap: 4px; }
+      .photos .lead { grid-row: 1; grid-column: 1 / 5; }
+      .photos figure:not(.lead) figcaption { display: none; }
+      .title { padding: 20px; }
+      .photos .lead figcaption { padding-left: 20px; }
+      .title .name img { width: 44px; height: 44px; border-radius: 11px; }
+      h1 { font-size: 35px; margin: 18px 0 8px; }
+      .slogan { font-size: 17px; }
+      .steps { grid-template-columns: 1fr; }
+      .why { padding: 24px 20px; }
+    }
   </style>
 </head>
 <body>
-  <header class="hero">
-    <div class="cloud a"></div><div class="cloud b"></div>
-    <img class="icon" src="icon.png" alt="Pingster app icon" width="120" height="120">
-    <h1>Pingster</h1>
-    <p class="tag">Every spot in the world has a story.</p>
-    <p class="slogan">See, Tap, Experience those stories with Pingster.</p>
+  <header class="photos">
+      <figure class="lead"><img src="home-hero.jpg" alt="Sunset at Lake Massapoag in Sharon, Massachusetts">
+        <div class="title">
+          <div class="name"><img src="icon.png" alt="">Pingster</div>
+          <h1>Every spot in the world has a story.</h1>
+          <p class="slogan">See, Tap, Experience those stories with Pingster.</p>
+        </div>
+        <figcaption>Lake Massapoag, Sharon, MA</figcaption></figure>
+      <figure><img src="home-franconia.jpg" alt="Fall colors in Franconia Notch"><figcaption>Franconia Notch, NH</figcaption></figure>
+      <figure><img src="home-mendenhall.jpg" alt="Mendenhall Glacier and lake"><figcaption>Mendenhall Glacier, Alaska</figcaption></figure>
+      <figure><img src="home-trail.jpg" alt="A trail through tall pines"><figcaption>Pine trail, Sharon, MA</figcaption></figure>
+      <figure><img src="get-petra.jpg" alt="The Siq in Petra"><figcaption>Petra, Jordan</figcaption></figure>
+  </header>
+  <section class="get">
     <!-- Pingster went live on Google Play 2026-11-27. -->
     <div class="soon">
       <a class="store" id="appStore" href="https://apps.apple.com/us/app/pingster-photo-sharing-gps/id6836102845" aria-label="Download Pingster on the App Store">
@@ -98,7 +134,7 @@
         note.classList.remove('hidden');
       })();
     </script>
-  </header>
+  </section>
 
   <main>
     <p class="intro">Photos and short videos, pinned to the exact spot where they happened. Discover the stories around you, wherever you are.</p>
@@ -110,6 +146,21 @@
       <div class="card"><div class="emoji">📅</div><div class="big">GO</div><h2>Events nearby</h2><p>Concerts, fairs and festivals happening around you. Tap “I’m going” and add them to your calendar.</p></div>
       <div class="card"><div class="emoji">📸</div><div class="big">SHARE</div><h2>Your own stories</h2><p>Pin your photos and videos to the spot where they happened, and share them with friends.</p></div>
     </div>
+    <section class="story">
+      <h2>What happened here?</h2>
+      <p>The Foxboro Company factory was part of town for generations. When most of it was torn down, Nancy pinned these photos right where it stood, so anyone who passes by can see what was there.</p>
+      <div class="steps">
+        <figure><img src="home-foxboro-demolition.jpg" alt="Excavators taking down the factory" loading="lazy"><figcaption><b>Coming down</b>The newer buildings are demolished.</figcaption></figure>
+        <figure><img src="home-foxboro-now.jpg" alt="An empty lot behind a fence" loading="lazy"><figcaption><b>Today</b>An empty lot on Chestnut Street.</figcaption></figure>
+        <figure><img src="home-foxboro-original.jpg" alt="The original brick Foxboro Company building" loading="lazy"><figcaption><b>What was saved</b>The original building from the late 1800s.</figcaption></figure>
+      </div>
+    </section>
+    <section class="why">
+      <h2>Why I created Pingster</h2>
+      <p>I love connecting with nature, and the beauty and serenity it brings us. I think we need to get away from counting followers and trying to get attention, and come back to what's really meaningful around us.</p>
+      <p>I want Pingster to get people away from the computer and out enjoying their lives.</p>
+      <p class="by">Nancy Shone, Founder</p>
+    </section>
     <div class="safe">Every new story and event is checked before it appears, and you can report or block anyone. Pingster is free, for people 13 and older.</div>
   </main>
 
