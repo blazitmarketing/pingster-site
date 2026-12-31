@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Denali, Alaska | Pingster</title>
+  <meta name="description" content="Many visitors never get this view. See it on Pingster, right where it was taken.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pingster">
+  <meta property="og:url" content="https://pingsterapp.com/denali">
+  <meta property="og:title" content="Denali, Alaska">
+  <meta property="og:description" content="Many visitors never get this view. See it on Pingster, right where it was taken.">
+  <meta property="og:image" content="https://pingsterapp.com/share-denali.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Snow-covered Denali under a blue sky, with the park road winding toward it">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <style>
+    :root { color-scheme: light dark; --bg: #fff; --text: #1B1F23; --muted: #4A555F; --link: #138A73; --line: #C9D3D0; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #101614; --text: #F1F5F3; --muted: #B4BFBB; --link: #4CD0B0; --line: #3A4744; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 18px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .wrap { max-width: 760px; margin: 0 auto; }
+    .brand { display: flex; align-items: center; gap: 10px; padding: 14px 20px; font-size: 21px; font-weight: 700; color: inherit; text-decoration: none; }
+    .brand img { width: 40px; height: 40px; border-radius: 10px; }
+    .photo { display: block; width: 100%; height: auto; }
+    main { padding: 20px 20px 40px; }
+    h1 { margin: 0 0 14px; font-size: 32px; line-height: 1.15; }
+    p { margin: 0 0 18px; color: var(--muted); }
+    .go { display: block; max-width: 420px; margin: 0 0 12px; padding: 16px 20px; border: 2px solid #138A73; border-radius: 14px; background: #138A73; color: #fff; font-size: 19px; font-weight: 700; text-align: center; text-decoration: none; }
+    .go.second { background: none; color: var(--link); border-color: var(--line); }
+    .small { font-size: 16px; }
+    .small a { color: var(--link); font-weight: 600; }
+    @media (min-width: 800px) { .photo { border-radius: 16px; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="brand" href="/"><img src="icon.png" alt="">Pingster</a>
+    <img class="photo" src="home-denali.jpg" alt="Snow-covered Denali under a blue sky, with the park road winding toward it" width="1600" height="1200">
+    <main>
+      <h1>Denali, Alaska</h1>
+      <div id="phone" hidden>
+        <a class="go" id="open" href="pingster://story/d9bfa673-3f8c-4056-98eb-4b9537a9d9fc">Open in Pingster</a>
+        <a class="go second" id="get" href="get.html">Get Pingster free</a>
+        <p class="small">New to Pingster? Get the app, then come back and tap Open in Pingster.</p>
+      </div>
+      <p>Many visitors never get this view. Denali is 20,310 feet, the tallest peak in North America, and in summer it's usually hidden by clouds. Park bus drivers say you can glimpse it only about one day in three. We got lucky: the sky cleared just as we were walking by.</p>
+      <div id="computer">
+        <p class="small">Pingster is a free phone app. Get it on the <a id="appStore" href="https://apps.apple.com/us/app/pingster-photo-sharing-gps/id6836102845">App Store</a> or <a id="googlePlay" href="https://play.google.com/store/apps/details?id=com.pingsterapp.app">Google Play</a>.</p>
+      </div>
+      <p class="small"><a href="/">See more places on Pingster</a></p>
+    </main>
+  </div>
+  <script>
+    (function () {
+      var ua = navigator.userAgent || '';
+      var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      if (!ios && !/Android/.test(ua)) return;
+      document.getElementById('get').href = document.getElementById(ios ? 'appStore' : 'googlePlay').href;
+      document.getElementById('phone').hidden = false;
+      document.getElementById('computer').hidden = true;
+    })();
+  </script>
+</body>
+</html>
