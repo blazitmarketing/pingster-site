@@ -102,6 +102,14 @@
     .join:hover { background: #0F7461; }
     .join:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
     #appStore { scroll-margin-top: 45vh; }
+    #joinBox { width: min(92vw, 380px); padding: 22px; border: 0; border-radius: 18px; background: var(--bg); color: var(--text); text-align: center; }
+    #joinBox::backdrop { background: rgba(0,0,0,.55); }
+    #joinBox h2 { margin: 0 0 6px; font-size: 24px; }
+    #joinBox p { margin: 0 0 16px; color: var(--muted); }
+    #joinBox a, #joinBox button { display: block; width: 100%; margin: 10px 0 0; padding: 13px 16px; border: 0; border-radius: 12px; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+    #joinBox .go { background: #138A73; color: #fff; }
+    #joinBox .get { background: #111; color: #fff; }
+    #joinBox button { background: none; color: var(--muted); }
   </style>
 </head>
 <body>
@@ -179,12 +187,26 @@
       <p>The first 100 people to pin a spot become Pingster Pioneers. You get a title and number on your profile for good.</p>
       <p><b>You can also add a custom link to your profile.</b> Send people to your bird club, your photo website, or your blog.</p>
       <p class="by join-line"><a class="join" id="joinFree" href="get.html">Join free</a> and pin one spot.</p>
+      <dialog id="joinBox" aria-labelledby="joinTitle">
+        <h2 id="joinTitle">Join Pingster free</h2>
+        <p>Have Pingster on this phone? Open it and create your account. New here? Get the app first.</p>
+        <a class="go" id="joinOpen" href="pingster://?join=1">Open Pingster</a>
+        <a class="get" id="joinGet" href="get.html">Get Pingster free</a>
+        <button type="button" id="joinClose">Close</button>
+      </dialog>
       <script>
         (function () {
           var ua = navigator.userAgent || '';
           var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
           var phone = ios || /Android/.test(ua);
-          document.getElementById('joinFree').href = phone ? document.getElementById(ios ? 'appStore' : 'googlePlay').href : '#appStore';
+          var join = document.getElementById('joinFree'), box = document.getElementById('joinBox');
+          if (!phone) { join.href = '#appStore'; return; }
+          join.href = document.getElementById('joinGet').href = document.getElementById(ios ? 'appStore' : 'googlePlay').href;
+          if (!box.showModal) return; // very old phone: straight to the store
+          join.addEventListener('click', function (e) { e.preventDefault(); box.showModal(); });
+          document.getElementById('joinClose').addEventListener('click', function () { box.close(); });
+          document.getElementById('joinOpen').addEventListener('click', function () { setTimeout(function () { box.close(); }, 600); });
+          box.addEventListener('click', function (e) { if (e.target === box) box.close(); });
         })();
       </script>
     </section>
