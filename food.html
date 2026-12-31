@@ -120,6 +120,8 @@
     #joinBox .go { background: #138A73; color: #fff; }
     #joinBox .get { background: #111; color: #fff; }
     #joinBox button { background: none; color: var(--muted); }
+    .nosign { display: block; margin-top: 6px; font-size: 14px; color: var(--muted); }
+    dialog p.free-note { margin: 14px 0 0 !important; color: var(--text) !important; font-weight: 700; }
     #picCode { display: block; width: 230px; height: 230px; margin: 0 auto; border-radius: 12px; }
   </style>
 </head>
@@ -182,11 +184,11 @@
       <p>A photo and one line is all it takes. Tap one to see it on the map.</p>
       <div class="steps">
         <a class="see-card" href="get.html" data-story="f00d0001-2026-4123-8123-000000000002" data-code="33:fe4211bfc16c91106e9c438bb75abd75dba2a152ec150b5107faaaaafe00125a00fbedf1d538210b91c0d65917430e23bd4d2d5e8dc76f53bb0e2d8412055ad22af41fcdebd942a12af2e6df49b5593624924c7f1e8496e560b92e5f1c9375739a299cafcbe8fc80500bc57fbe5b6b504665b1cba91f0f85d770bef2eb9fb3dd05db080cfeca69a10" data-name="Chicken parm, Daniela Trattoria">
-          <figure><img src="food-chicken-parm.jpg" alt="Chicken parm with potatoes and vegetables" loading="lazy"><figcaption><b>Chicken parm, Daniela Trattoria</b>Crispy chicken under a blanket of melted cheese and red sauce.<span class="see">See it in Pingster</span></figcaption></figure></a>
+          <figure><img src="food-chicken-parm.jpg" alt="Chicken parm with potatoes and vegetables" loading="lazy"><figcaption><b>Chicken parm, Daniela Trattoria</b>Crispy chicken under a blanket of melted cheese and red sauce.<span class="see">See it in Pingster</span><span class="nosign">(No sign-up needed)</span></figcaption></figure></a>
         <a class="see-card" href="get.html" data-story="2ee2421f-c9b8-4054-95b8-d103a753ff86" data-code="33:fe4211bfc16ed1106e9ceb8bb75afd35dba28172ec153c4107faaaaafe00111a00fbeff3d510200a91c4f7e1974f3e24fd4eed57adc28177ab0d0b861a0421102ef40f0de1d95ec12ff2c387ca35549a209247291f84978160b92e8a9e3b75689a299ca66bc0fc80701fc57fb65a6b504675b1cba9170f85d576bef2eb9e93dd059b7c0cfe8a63a10" data-name="Conrads, Foxborough, MA">
-          <figure><img src="food-shortcake.jpg" alt="Strawberry shortcake with whipped cream" loading="lazy"><figcaption><b>Conrads, Foxborough, MA</b>Strawberry shortcake with a mountain of whipped cream.<span class="see">See it in Pingster</span></figcaption></figure></a>
+          <figure><img src="food-shortcake.jpg" alt="Strawberry shortcake with whipped cream" loading="lazy"><figcaption><b>Conrads, Foxborough, MA</b>Strawberry shortcake with a mountain of whipped cream.<span class="see">See it in Pingster</span><span class="nosign">(No sign-up needed)</span></figcaption></figure></a>
         <a class="see-card" href="get.html" data-story="00dddcf0-af3e-4977-b511-46502aaaea25" data-code="33:fe40d1bfc16cd1106e9cc38bb75aed35dba28972ec151e6107faaaaafe00161a00fbef71d526204b91dfd6531743be41bd413d5e2dc76d53eb0e5a143a04c9522af453adcbd952111af2d7bef9b5511677924f351e24958e60e92eee1c3b756319099ca60be2fc80700ec57fb64a6b504671f1cbaf1f2f85d570aef2eb1e8bdd051b080cfe8a69a10" data-name="Tampa, Florida">
-          <figure><img src="food-crepe.jpg" alt="A crepe with raspberries, caramel and chocolate" loading="lazy"><figcaption><b>Tampa, Florida</b>A crepe drizzled with caramel and chocolate, ringed with raspberries.<span class="see">See it in Pingster</span></figcaption></figure></a>
+          <figure><img src="food-crepe.jpg" alt="A crepe with raspberries, caramel and chocolate" loading="lazy"><figcaption><b>Tampa, Florida</b>A crepe drizzled with caramel and chocolate, ringed with raspberries.<span class="see">See it in Pingster</span><span class="nosign">(No sign-up needed)</span></figcaption></figure></a>
       </div>
     </section>
     <section class="why owners" id="restaurants">
@@ -247,6 +249,7 @@
     <svg id="picCode" role="img" aria-label="Scan code to see this picture on your phone" shape-rendering="crispEdges"><path fill="#fff"/><path fill="#000"/></svg>
     <a id="storyOpen" href="get.html">Open in Pingster</a>
     <a id="storyGet" href="get.html">Get Pingster free</a>
+    <p class="free-note">Look around free. No sign-up needed.</p>
     <button type="button" id="storyClose">Close</button>
   </dialog>
   <script>
