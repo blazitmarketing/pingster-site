@@ -95,6 +95,10 @@
     .photos .lead::after { background: linear-gradient(180deg, rgba(8,16,14,.25) 0%, rgba(8,16,14,0) 22%, rgba(8,16,14,0) 36%, rgba(8,16,14,.62) 62%, rgba(8,16,14,.72) 100%); }
     .title { bottom: 0; display: flex; flex-direction: column; padding-bottom: 54px; }
     .title h1 { margin-top: auto; }
+    /* Columns fill downward: Colosseum over Petra, then Franconia over the lake. On phones it's one row, left to right. */
+    .photos { grid-auto-flow: column; }
+    .photos .lead { grid-column: 1; }
+    .photos img[src="home-colosseum.jpg"] { object-position: 80% 50%; }
     .photos .tap { position: absolute; inset: 0; z-index: 2; }
     .tap:focus-visible { outline: 3px solid #fff; outline-offset: -5px; }
     .intro { max-width: 760px; font-size: 28px; line-height: 1.35; font-weight: 700; color: var(--text); text-wrap: balance; }
@@ -108,7 +112,8 @@
     .see-card:focus-visible { outline: 3px solid var(--brand); outline-offset: 4px; border-radius: 14px; }
     @media (max-width: 760px) {
       .intro { font-size: 24px; }
-      .photos { grid-template-rows: 400px 84px; }
+      .photos { grid-template-rows: 400px 84px; grid-auto-flow: row; }
+      .photos .lead { grid-column: 1 / 5; }
       .title { padding-bottom: 46px; }
       .title h1 { margin-top: auto; }
       .taps .wide { grid-column: auto; }
@@ -134,10 +139,10 @@
           <p class="slogan">See, Tap, Experience those stories with Pingster.</p>
         </div>
         <figcaption>Denali, Alaska</figcaption><a class="tap" href="get.html" data-story="d9bfa673-3f8c-4056-98eb-4b9537a9d9fc" data-name="Denali, Alaska" aria-label="See Denali, Alaska in Pingster"></a></figure>
-      <figure><img src="home-franconia.jpg" alt="Fall colors in Franconia Notch"><figcaption>Franconia Notch, NH</figcaption><a class="tap" href="get.html" data-story="c130ed4a-b3ad-444a-907e-24c3c9f2d9e1" data-name="Franconia Notch, NH" aria-label="See Franconia Notch, NH in Pingster"></a></figure>
-      <figure><img src="home-mendenhall.jpg" alt="Mendenhall Glacier and lake"><figcaption>Mendenhall Glacier, Alaska</figcaption><a class="tap" href="get.html" data-story="ac6823a2-8670-4ad7-b913-f18896c1808c" data-name="Mendenhall Glacier, Alaska" aria-label="See Mendenhall Glacier, Alaska in Pingster"></a></figure>
-      <figure><img src="home-hero.jpg" alt="Sunset at Lake Massapoag in Sharon, Massachusetts"><figcaption>Lake Massapoag, Sharon, MA</figcaption><a class="tap" href="get.html" data-story="27b355cf-dba4-413d-891a-5f36423b68e0" data-name="Lake Massapoag, Sharon, MA" aria-label="See Lake Massapoag, Sharon, MA in Pingster"></a></figure>
+      <figure><img src="home-colosseum.jpg" alt="The Colosseum in Rome under a deep blue sky"><figcaption>The Colosseum, Rome</figcaption><a class="tap" href="get.html" data-story="9691ef8e-c0f8-4b41-a45d-f73be668c4fa" data-name="The Colosseum, Rome" aria-label="See The Colosseum, Rome in Pingster"></a></figure>
       <figure><img src="get-petra.jpg" alt="The Siq in Petra"><figcaption>Petra, Jordan</figcaption><a class="tap" href="get.html" data-story="11df72f5-2ec8-4918-9380-66932bab596e" data-name="Petra, Jordan" aria-label="See Petra, Jordan in Pingster"></a></figure>
+      <figure><img src="home-franconia.jpg" alt="Fall colors in Franconia Notch"><figcaption>Franconia Notch, NH</figcaption><a class="tap" href="get.html" data-story="c130ed4a-b3ad-444a-907e-24c3c9f2d9e1" data-name="Franconia Notch, NH" aria-label="See Franconia Notch, NH in Pingster"></a></figure>
+      <figure><img src="home-hero.jpg" alt="Sunset at Lake Massapoag in Sharon, Massachusetts"><figcaption>Lake Massapoag, Sharon, MA</figcaption><a class="tap" href="get.html" data-story="27b355cf-dba4-413d-891a-5f36423b68e0" data-name="Lake Massapoag, Sharon, MA" aria-label="See Lake Massapoag, Sharon, MA in Pingster"></a></figure>
   </header>
   <section class="get">
     <!-- Pingster went live on Google Play 2026-11-27. -->
@@ -175,14 +180,14 @@
       <div class="steps">
         <a class="see-card wide" href="get.html" data-story="d9bfa673-3f8c-4056-98eb-4b9537a9d9fc" data-name="Denali, Alaska">
           <figure><img src="home-denali.jpg" alt="Snow-covered Denali, with the park road winding toward it" loading="lazy"><figcaption><b>Denali, Alaska</b>North America's tallest peak, on a clear day.<span class="see">See it in Pingster</span></figcaption></figure></a>
+        <a class="see-card" href="get.html" data-story="9691ef8e-c0f8-4b41-a45d-f73be668c4fa" data-name="The Colosseum, Rome">
+          <figure><img src="home-colosseum.jpg" alt="The Colosseum in Rome under a deep blue sky" loading="lazy"><figcaption><b>The Colosseum, Rome</b>Golden stone under a deep blue sky.<span class="see">See it in Pingster</span></figcaption></figure></a>
         <a class="see-card" href="get.html" data-story="11df72f5-2ec8-4918-9380-66932bab596e" data-name="Petra, Jordan">
           <figure><img src="get-petra.jpg" alt="The Siq in Petra" loading="lazy"><figcaption><b>Petra, Jordan</b>Walking through the Siq.<span class="see">See it in Pingster</span></figcaption></figure></a>
-        <a class="see-card" href="get.html" data-story="27b355cf-dba4-413d-891a-5f36423b68e0" data-name="Lake Massapoag, Sharon, MA">
-          <figure><img src="home-hero.jpg" alt="Sunset at Lake Massapoag in Sharon, Massachusetts" loading="lazy"><figcaption><b>Lake Massapoag, Sharon, MA</b>The sun going down over the lake.<span class="see">See it in Pingster</span></figcaption></figure></a>
         <a class="see-card" href="get.html" data-story="c130ed4a-b3ad-444a-907e-24c3c9f2d9e1" data-name="Franconia Notch, NH">
           <figure><img src="home-franconia.jpg" alt="Fall colors in Franconia Notch" loading="lazy"><figcaption><b>Franconia Notch, NH</b>Fall in the White Mountains.<span class="see">See it in Pingster</span></figcaption></figure></a>
-        <a class="see-card" href="get.html" data-story="ac6823a2-8670-4ad7-b913-f18896c1808c" data-name="Mendenhall Glacier, Alaska">
-          <figure><img src="home-mendenhall.jpg" alt="Mendenhall Glacier and lake" loading="lazy"><figcaption><b>Mendenhall Glacier, Alaska</b>The glacier flowing into its lake.<span class="see">See it in Pingster</span></figcaption></figure></a>
+        <a class="see-card" href="get.html" data-story="27b355cf-dba4-413d-891a-5f36423b68e0" data-name="Lake Massapoag, Sharon, MA">
+          <figure><img src="home-hero.jpg" alt="Sunset at Lake Massapoag in Sharon, Massachusetts" loading="lazy"><figcaption><b>Lake Massapoag, Sharon, MA</b>The sun going down over the lake.<span class="see">See it in Pingster</span></figcaption></figure></a>
       </div>
     </section>
     <div class="grid">
