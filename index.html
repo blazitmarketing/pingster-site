@@ -153,7 +153,7 @@
     #joinBox .get { background: #111; color: #fff; }
     #joinBox button { background: none; color: var(--muted); }
     .card a { color: var(--brand-dark); font-weight: 700; }
-    #pioneers { scroll-margin-top: 20px; }
+    #pioneers, #foxboro { scroll-margin-top: 20px; }
     .nosign { display: block; margin-top: 6px; font-size: 14px; color: var(--muted); }
     dialog p.free-note { margin: 14px 0 0 !important; color: var(--text) !important; font-weight: 700; }
     #picCode { display: block; width: 230px; height: 230px; margin: 0 auto; border-radius: 12px; }
@@ -230,7 +230,7 @@
       <div class="card"><div class="emoji">📅</div><div class="big">GO</div><h2>Events nearby</h2><p>Concerts, fairs and festivals happening around you. Tap “I’m going” and add them to your calendar.</p></div>
       <div class="card"><div class="emoji">📸</div><div class="big">SHARE</div><h2>Your own stories</h2><p>Pin your photos and videos to the spot where they happened, and share them with friends. <a href="#pioneers">Become a Pingster Pioneer</a></p></div>
     </div>
-    <section class="story">
+    <section class="story" id="foxboro">
       <h2>Keep your town's history on the map</h2>
       <p>Every town has places that are changing, or already gone: the old mill, the first schoolhouse, the factory where so many people worked. Pin a photo and its story to the exact spot, and keep the memory for all time.</p>
       <p><b>Here's one from Foxborough, Massachusetts: the Foxboro Company.</b></p>
@@ -334,6 +334,41 @@
       });
       document.getElementById('storyClose').addEventListener('click', function () { box.close(); });
       box.addEventListener('click', function (e) { if (e.target === box) box.close(); });
+    })();
+  </script>
+  <script>
+    // Counts visits and taps, totals only: no cookie, nothing about who it is (supabase/phase63-website-counts.sql).
+    // The ad's address is pingsterapp.com/?from=ad#foxboro
+    (function () {
+      if (!/(^|\.)pingsterapp\.com$/.test(location.hostname) || navigator.webdriver || !window.fetch) return;
+      var from = /[?&]from=ad(&|$)/.test(location.search) ? 'ad' : 'other', done = {};
+      function count(step) {
+        if (done[step]) return; // once per visit
+        done[step] = 1;
+        fetch('https://xhtgeyegcwxutrlgspds.supabase.co/rest/v1/rpc/count_site', {
+          method: 'POST', keepalive: true,
+          headers: { 'Content-Type': 'application/json', apikey: 'sb_publishable_ETbgZy6oW5TjJ7UekNSDVw_7C72l1xK' },
+          body: JSON.stringify({ p_source: from, p_step: step })
+        }).catch(function () {});
+      }
+      count('visit');
+      var fox = document.getElementById('foxboro');
+      if (window.IntersectionObserver) new IntersectionObserver(function (seen) {
+        if (seen.some(function (x) { return x.isIntersecting; })) count('saw_foxboro');
+      }).observe(fox);
+      var pics = {
+        '47d5a083-45bb-4be1-a1c0-4029578f942b': 'pic_before', '109d5974-a97b-4d9e-8e49-7ed5db6d1dc6': 'pic_demolition',
+        'a8083150-0cfb-4280-8237-c62f705f6871': 'pic_today', 'e690c186-cfdf-46c3-9e92-cc4f7a9aae8d': 'pic_saved'
+      };
+      var buttons = { storyOpen: 'open_app', joinOpen: 'open_app', storyGet: 'get_app', joinGet: 'get_app',
+        appStore: 'store_top', googlePlay: 'store_top', joinFree: 'join_free' };
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a');
+        if (!a) return;
+        if (a.dataset.story) count(pics[a.dataset.story] || 'pic_other');
+        else if (buttons[a.id]) count(buttons[a.id]);
+        else if (a.getAttribute('href') === '#pioneers') count('pioneer_link');
+      }, true);
     })();
   </script>
 </body>
