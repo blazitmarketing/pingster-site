@@ -81,6 +81,11 @@
       .steps { grid-template-columns: 1fr; }
       .why { padding: 24px 20px; }
     }
+    .join-line { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
+    .join { display: inline-block; padding: 12px 24px; border-radius: 12px; background: #138A73; color: #fff; font-size: 18px; font-weight: 700; text-decoration: none; }
+    .join:hover { background: #0F7461; }
+    .join:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
+    #appStore { scroll-margin-top: 45vh; }
   </style>
 </head>
 <body>
@@ -147,7 +152,15 @@
       <h2>Be one of the first 100</h2>
       <p>The first 100 people to pin a spot become Pingster Pioneers. You get a title and number on your profile for good.</p>
       <p><b>You can also add a custom link to your profile.</b> Send people to your food blog, your restaurant, or your website.</p>
-      <p class="by">Join free and pin one spot.</p>
+      <p class="by join-line"><a class="join" id="joinFree" href="get.html">Join free</a> and pin one spot.</p>
+      <script>
+        (function () {
+          var ua = navigator.userAgent || '';
+          var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+          var phone = ios || /Android/.test(ua);
+          document.getElementById('joinFree').href = phone ? document.getElementById(ios ? 'appStore' : 'googlePlay').href : '#appStore';
+        })();
+      </script>
     </section>
     <section class="why">
       <h2>Why I created Pingster</h2>
