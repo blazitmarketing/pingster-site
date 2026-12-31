@@ -107,15 +107,17 @@
     .taps .steps img { aspect-ratio: auto; height: 230px; }
     .taps .wide { grid-column: span 2; }
     .taps .wide img { object-position: 50% 12%; } /* keep Denali's peak and some sky */
-    .fox { gap: 30px 16px; }
-    .fox .full { grid-column: 1 / -1; }
-    .fox video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; border-radius: 14px; background: #2A3A36; }
+    .fox { grid-template-columns: 1fr 1fr; gap: 30px 16px; }
+    .fox .pic { display: block; position: relative; }
+    .fox .play::before { content: ""; position: absolute; left: 50%; top: 50%; width: 74px; height: 74px; margin: -37px 0 0 -37px; border-radius: 50%; background: rgba(0,0,0,.6); border: 3px solid #fff; }
+    .fox .play::after { content: ""; position: absolute; left: 50%; top: 50%; margin: -16px 0 0 -9px; border-left: 26px solid #fff; border-top: 16px solid transparent; border-bottom: 16px solid transparent; }
     .see-card { display: block; color: inherit; text-decoration: none; }
     .see-card .see { display: table; margin-top: 10px; padding: 10px 18px; border-radius: 10px; background: #138A73; color: #fff; font-weight: 700; }
     .see-card:hover .see { background: #0F7461; }
     .see-card:focus-visible { outline: 3px solid var(--brand); outline-offset: 4px; border-radius: 14px; }
     @media (max-width: 760px) {
       .intro { font-size: 24px; }
+      .fox { grid-template-columns: 1fr; }
       .photos { grid-template-rows: 400px 84px; grid-auto-flow: row; }
       .photos .lead { grid-column: 1 / 5; }
       .title { padding-bottom: 46px; }
@@ -208,17 +210,18 @@
       <div class="card"><div class="emoji">📸</div><div class="big">SHARE</div><h2>Your own stories</h2><p>Pin your photos and videos to the spot where they happened, and share them with friends.</p></div>
     </div>
     <section class="story">
-      <h2>What happened here?</h2>
-      <p>The Foxboro Company factory was part of town for generations. When most of it was torn down, Nancy pinned these photos right where it stood, so anyone who passes by can see what was there.</p>
+      <h2>Keep your town's history on the map</h2>
+      <p>Every town has places that are changing, or already gone: the old mill, the first schoolhouse, the factory where so many people worked. Pin a photo and its story to the exact spot, and keep the memory for all time.</p>
+      <p><b>Here's one from Foxborough, Massachusetts: the Foxboro Company.</b></p>
       <div class="steps fox">
-        <a class="see-card full" href="get.html" data-story="109d5974-a97b-4d9e-8e49-7ed5db6d1dc6" data-name="Demolition day, Foxboro">
-          <figure><video class="quiet" src="home-foxboro-video.mp4" poster="home-foxboro-video.jpg" muted loop playsinline preload="none" aria-label="An excavator tearing down the factory while water is sprayed on the dust"></video><figcaption><b>Demolition day</b>The factory being torn down.<span class="see">See the video in Pingster</span></figcaption></figure></a>
-        <a class="see-card" href="get.html" data-story="47d5a083-45bb-4be1-a1c0-4029578f942b" data-name="Coming down, Foxboro">
-          <figure><img src="home-foxboro-demolition.jpg" alt="Excavators taking down the factory" loading="lazy"><figcaption><b>Coming down</b>The newer buildings are demolished.<span class="see">See it in Pingster</span></figcaption></figure></a>
-        <a class="see-card" href="get.html" data-story="a8083150-0cfb-4280-8237-c62f705f6871" data-name="Today, Foxboro">
-          <figure><img src="home-foxboro-now.jpg" alt="An empty lot behind a fence" loading="lazy"><figcaption><b>Today</b>An empty lot on Chestnut Street.<span class="see">See it in Pingster</span></figcaption></figure></a>
-        <a class="see-card" href="get.html" data-story="e690c186-cfdf-46c3-9e92-cc4f7a9aae8d" data-name="What was saved, Foxboro">
-          <figure><img src="home-foxboro-original.jpg" alt="The original brick Foxboro Company building" loading="lazy"><figcaption><b>What was saved</b>The original building from the late 1800s.<span class="see">See it in Pingster</span></figcaption></figure></a>
+        <a class="see-card" href="get.html" data-story="47d5a083-45bb-4be1-a1c0-4029578f942b" data-name="Before, the Foxboro Company">
+          <figure><span class="pic"><img src="home-foxboro-before.jpg" alt="The long brick factory on Chestnut Street before it was torn down" loading="lazy"></span><figcaption><b>1. Before</b>The factory on Chestnut Street, and the work beginning.<span class="see">See all 4 pictures in Pingster</span></figcaption></figure></a>
+        <a class="see-card" href="get.html" data-story="109d5974-a97b-4d9e-8e49-7ed5db6d1dc6" data-name="Demolition day, the Foxboro Company">
+          <figure><span class="pic play"><img src="home-foxboro-video.jpg" alt="An excavator tearing down the factory while water is sprayed on the dust" loading="lazy"></span><figcaption><b>2. Demolition day</b>Watch the buildings coming down.<span class="see">See the video in Pingster</span></figcaption></figure></a>
+        <a class="see-card" href="get.html" data-story="a8083150-0cfb-4280-8237-c62f705f6871" data-name="Today, the Foxboro Company">
+          <figure><span class="pic"><img src="home-foxboro-now.jpg" alt="An empty lot behind a fence" loading="lazy"></span><figcaption><b>3. Today</b>An empty lot on Chestnut Street.<span class="see">See it in Pingster</span></figcaption></figure></a>
+        <a class="see-card" href="get.html" data-story="e690c186-cfdf-46c3-9e92-cc4f7a9aae8d" data-name="What was saved, the Foxboro Company">
+          <figure><span class="pic"><img src="home-foxboro-original.jpg" alt="The original brick Foxboro Company building" loading="lazy"></span><figcaption><b>4. What was saved</b>The original building from the late 1800s.<span class="see">See it in Pingster</span></figcaption></figure></a>
       </div>
     </section>
     <section class="why" id="pioneers">
@@ -283,13 +286,6 @@
           box.showModal();
         });
       });
-      // The video plays by itself, silently, only while it's on the screen (not for people who turned motion off).
-      var v = document.querySelector('video.quiet');
-      if (v && window.IntersectionObserver && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        new IntersectionObserver(function (seen) {
-          if (seen[0].isIntersecting) { var p = v.play(); if (p) p.catch(function () {}); } else v.pause();
-        }, { threshold: 0.35 }).observe(v);
-      }
       document.getElementById('storyClose').addEventListener('click', function () { box.close(); });
       box.addEventListener('click', function (e) { if (e.target === box) box.close(); });
     })();
