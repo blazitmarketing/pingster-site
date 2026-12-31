@@ -81,6 +81,8 @@
       .steps { grid-template-columns: 1fr; }
       .why { padding: 24px 20px; }
     }
+    .intro { max-width: 760px; font-size: 28px; line-height: 1.35; font-weight: 700; color: var(--text); text-wrap: balance; }
+    @media (max-width: 760px) { .intro { font-size: 24px; } }
     .birds { margin: 0 0 40px; }
     .birds .steps { gap: 30px 16px; }
     .bird { display: block; color: inherit; text-decoration: none; }
@@ -143,9 +145,7 @@
 
   <main>
     <p class="intro">Your bird photos get buried in your phone. On Pingster, they go on the map, right where you saw the bird.</p>
-    <section class="story birds">
-      <h2>Tap a bird to see it in Pingster</h2>
-      <p>These are on the map right now, at Green Cay Wetlands in Boynton Beach, Florida.</p>
+    <section class="story birds" aria-label="Birds you can see in Pingster">
       <div class="steps">
         <a class="bird" href="get.html" data-story="eb33ce4f-6eca-43cd-894b-7c5eaa4be6c1" data-name="Tricolored heron">
           <figure><img src="birds-hero.jpg" alt="A tricolored heron opening its wings on the boardwalk rail" loading="lazy"><figcaption><b>Tricolored heron</b>Opening its wings on the boardwalk rail.<span class="see">See it in Pingster</span></figcaption></figure></a>
