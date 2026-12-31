@@ -7,7 +7,7 @@
   <meta name="description" content="Pin the meals you love to the exact spot where you had them, and find the places other people love. Pingster is free.">
   <meta property="og:title" content="Pingster for food lovers">
   <meta property="og:description" content="Every great meal has a spot. Pin yours on Pingster.">
-  <meta property="og:image" content="https://pingsterapp.com/food-hero.jpg">
+  <meta property="og:image" content="https://pingsterapp.com/food-spaghetti.jpg">
   <link rel="icon" href="icon.png">
   <link rel="apple-touch-icon" href="icon.png">
   <style>
@@ -27,7 +27,7 @@
     .photos figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 30px 14px 10px; color: #fff; font-size: 14px; font-weight: 600;
       background: linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.65)); }
     .photos .lead { grid-row: 1 / 3; }
-    .photos .lead::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,16,14,.82) 0%, rgba(8,16,14,.7) 48%, rgba(8,16,14,.05) 78%, rgba(10,25,22,.35) 100%); }
+    .photos .lead::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(23,17,14,1) 0%, rgba(23,17,14,1) 25%, rgba(23,17,14,.45) 42%, rgba(23,17,14,0) 58%, rgba(10,25,22,.35) 100%); }
     .title { position: absolute; z-index: 1; top: 0; left: 0; right: 0; padding: 32px 36px; color: #fff; }
     .title .name { display: flex; align-items: center; gap: 12px; font-size: 26px; font-weight: 800; }
     .title .name img { width: 54px; height: 54px; border-radius: 13px; }
@@ -81,6 +81,27 @@
       .steps { grid-template-columns: 1fr; }
       .why { padding: 24px 20px; }
     }
+    /* Pictures that open in the app (Nancy, 2026-12-30) */
+    .photos .tap { position: absolute; inset: 0; z-index: 2; }
+    .tap:focus-visible { outline: 3px solid #fff; outline-offset: -5px; }
+    .owners { background: rgba(255,150,40,.13); }
+    /* The picture starts lower and fades in, so the words don't cover the meatballs. */
+    .photos .lead { background: #17110E; }
+    .photos .lead > img { position: absolute; left: 0; top: 24%; height: 76%; }
+    @media (max-width: 760px) { .photos { grid-template-rows: 400px 84px; } .photos .lead > img { top: 34%; height: 66%; } }
+    .owners .join { margin-top: 4px; }
+    .see-card { display: block; color: inherit; text-decoration: none; }
+    .see-card .see { display: table; margin-top: 10px; padding: 10px 18px; border-radius: 10px; background: #138A73; color: #fff; font-weight: 700; }
+    .see-card:hover .see { background: #0F7461; }
+    .see-card:focus-visible { outline: 3px solid var(--brand); outline-offset: 4px; border-radius: 14px; }
+    #openStory { width: min(92vw, 380px); padding: 22px; border: 0; border-radius: 18px; background: var(--bg); color: var(--text); text-align: center; }
+    #openStory::backdrop { background: rgba(0,0,0,.55); }
+    #openStory h2 { margin: 0 0 6px; font-size: 24px; }
+    #openStory p { margin: 0 0 16px; color: var(--muted); }
+    #openStory a, #openStory button { display: block; width: 100%; margin: 10px 0 0; padding: 13px 16px; border: 0; border-radius: 12px; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+    #storyOpen { background: #138A73; color: #fff; }
+    #storyGet { background: #111; color: #fff; }
+    #openStory button { background: none; color: var(--muted); }
     .join-line { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
     .join { display: inline-block; padding: 12px 24px; border-radius: 12px; background: #138A73; color: #fff; font-size: 18px; font-weight: 700; text-decoration: none; }
     .join:hover { background: #0F7461; }
@@ -98,17 +119,17 @@
 </head>
 <body>
   <header class="photos">
-      <figure class="lead"><img src="food-hero.jpg" alt="Peppers, pumpkins and artichokes at the Naschmarkt in Vienna">
+      <figure class="lead"><img src="food-spaghetti.jpg" alt="A plate of spaghetti with four big meatballs">
         <div class="title">
           <div class="name"><img src="icon.png" alt="">Pingster</div>
           <h1>Every great meal has a spot.</h1>
           <p class="slogan">Pin yours, and find the places other people love.</p>
         </div>
-        <figcaption>Naschmarkt, Vienna</figcaption></figure>
-      <figure><img src="food-paella.jpg" alt="Seafood paella"><figcaption>Seafood paella, Barcelona</figcaption></figure>
-      <figure><img src="food-crab.jpg" alt="Alaska king crab legs"><figcaption>King crab, Anchorage</figcaption></figure>
-      <figure><img src="food-trdelnik.jpg" alt="Chimney cakes turning over coals"><figcaption>Chimney cakes, Prague</figcaption></figure>
-      <figure><img src="food-fish.jpg" alt="Fish and chips"><figcaption>Fish and chips, Shetland</figcaption></figure>
+        <figcaption>Daniela Trattoria, New York</figcaption><a class="tap" href="get.html" data-story="c3f1ad09-0e13-481c-aab4-243bcc928de1" data-name="Daniela Trattoria, New York" aria-label="See Daniela Trattoria, New York in Pingster"></a></figure>
+      <figure><img src="food-pizza.jpg" alt="Two wood-fired pizzas on a stand"><figcaption>Pizza at Picco, Marlborough, MA</figcaption><a class="tap" href="get.html" data-story="2ca49fdb-8bb9-4898-8691-306ad285694f" data-name="Pizza at Picco, Marlborough, MA" aria-label="See Pizza at Picco, Marlborough, MA in Pingster"></a></figure>
+      <figure><img src="food-lobster.jpg" alt="A big lobster roll with fries"><figcaption>Lobster roll, Tony's, Quincy, MA</figcaption><a class="tap" href="get.html" data-story="f00d0001-2026-4123-8123-000000000001" data-name="Lobster roll, Tony's, Quincy, MA" aria-label="See Lobster roll, Tony's, Quincy, MA in Pingster"></a></figure>
+      <figure><img src="food-king-crab.jpg" alt="Giant Alaska king crab legs"><figcaption>King crab, Anchorage</figcaption><a class="tap" href="get.html" data-story="711ae51d-9671-46a9-8159-57408caffdd5" data-name="King crab, Anchorage" aria-label="See King crab, Anchorage in Pingster"></a></figure>
+      <figure><img src="food-roast-beef.jpg" alt="A roast beef sandwich dripping with sauce"><figcaption>Roast beef sandwich, North Andover, MA</figcaption><a class="tap" href="get.html" data-story="e53e2cb3-276b-49f4-8476-80bf7cccf38f" data-name="Roast beef sandwich, North Andover, MA" aria-label="See Roast beef sandwich, North Andover, MA in Pingster"></a></figure>
   </header>
   <section class="get">
     <!-- Pingster went live on Google Play 2026-11-27. -->
@@ -149,12 +170,21 @@
     </div>
     <section class="story">
       <h2>Three stops, pinned on Pingster</h2>
-      <p>A photo and one line is all it takes.</p>
+      <p>A photo and one line is all it takes. Tap one to see it on the map.</p>
       <div class="steps">
-        <figure><img src="food-goulash.jpg" alt="A bowl of goulash soup" loading="lazy"><figcaption><b>Szentendre, Hungary</b>A steaming bowl of real goulash soup.</figcaption></figure>
-        <figure><img src="food-duck.jpg" alt="Duck leg with red cabbage and potatoes" loading="lazy"><figcaption><b>Budapest, Hungary</b>Duck leg with red cabbage and potatoes, a Hungarian classic.</figcaption></figure>
-        <figure><img src="food-candy.jpg" alt="Rows of colorful candy at La Boqueria" loading="lazy"><figcaption><b>La Boqueria, Barcelona</b>A rainbow of candy at Barcelona's famous market.</figcaption></figure>
+        <a class="see-card" href="get.html" data-story="f00d0001-2026-4123-8123-000000000002" data-name="Chicken parm, Daniela Trattoria">
+          <figure><img src="food-chicken-parm.jpg" alt="Chicken parm with potatoes and vegetables" loading="lazy"><figcaption><b>Chicken parm, Daniela Trattoria</b>Crispy chicken under a blanket of melted cheese and red sauce.<span class="see">See it in Pingster</span></figcaption></figure></a>
+        <a class="see-card" href="get.html" data-story="2ee2421f-c9b8-4054-95b8-d103a753ff86" data-name="Conrads, Foxborough, MA">
+          <figure><img src="food-shortcake.jpg" alt="Strawberry shortcake with whipped cream" loading="lazy"><figcaption><b>Conrads, Foxborough, MA</b>Strawberry shortcake with a mountain of whipped cream.<span class="see">See it in Pingster</span></figcaption></figure></a>
+        <a class="see-card" href="get.html" data-story="00dddcf0-af3e-4977-b511-46502aaaea25" data-name="Tampa, Florida">
+          <figure><img src="food-crepe.jpg" alt="A crepe with raspberries, caramel and chocolate" loading="lazy"><figcaption><b>Tampa, Florida</b>A crepe drizzled with caramel and chocolate, ringed with raspberries.<span class="see">See it in Pingster</span></figcaption></figure></a>
       </div>
+    </section>
+    <section class="why owners" id="restaurants">
+      <h2>Put your restaurant on the map</h2>
+      <p>Showcase your beautiful food! Pin your best dishes right at your door. When people are nearby, they'll see you, and one tap gives them directions to your place.</p>
+      <p><b>It's free.</b></p>
+      <a class="join" id="joinFood" href="#pioneers">Show off your dishes</a>
     </section>
     <section class="why" id="pioneers">
       <h2>Be one of the first 100</h2>
@@ -202,5 +232,40 @@
     </nav>
     © Pingster
   </footer>
+  <dialog id="openStory" aria-labelledby="storyName">
+    <h2 id="storyName"></h2>
+    <p id="storyWords"></p>
+    <a id="storyOpen" href="get.html">Open in Pingster</a>
+    <a id="storyGet" href="get.html">Get Pingster free</a>
+    <button type="button" id="storyClose">Close</button>
+  </dialog>
+  <script>
+    // Phones: open the photo in the app, or get the app. Computers: Pingster is only on phones, so say so.
+    // Always asks first, because a phone without Pingster shows an error for a pingster:// address.
+    (function () {
+      var ua = navigator.userAgent || '';
+      var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      var phone = ios || /Android/.test(ua);
+      var box = document.getElementById('openStory');
+      if (!box.showModal) return; // very old browsers: the link goes to the "get Pingster" page
+      var open = document.getElementById('storyOpen'), get = document.getElementById('storyGet');
+      if (phone) get.href = document.getElementById(ios ? 'appStore' : 'googlePlay').href;
+      document.querySelectorAll('a[data-story]').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          e.preventDefault();
+          document.getElementById('storyName').textContent = a.dataset.name;
+          document.getElementById('storyWords').textContent = phone
+            ? 'Have Pingster already? Open it there. New here? Get the app, then come back and tap this again.'
+            : 'Pingster is a phone app. Open pingsterapp.com/food on your phone and tap this one.';
+          open.href = 'pingster://story/' + a.dataset.story;
+          open.style.display = phone ? '' : 'none';
+          box.showModal();
+        });
+      });
+      document.getElementById('storyClose').addEventListener('click', function () { box.close(); });
+      box.addEventListener('click', function (e) { if (e.target === box) box.close(); });
+    })();
+  </script>
+  <script>document.getElementById('joinFood').addEventListener('click', function (e) { e.preventDefault(); document.getElementById('joinFree').click(); });</script>
 </body>
 </html>
