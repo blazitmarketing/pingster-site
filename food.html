@@ -104,8 +104,8 @@
     #openStory h2 { margin: 0 0 6px; font-size: 24px; }
     #openStory p { margin: 0 0 16px; color: var(--muted); }
     #openStory a, #openStory button { display: block; width: 100%; margin: 10px 0 0; padding: 13px 16px; border: 0; border-radius: 12px; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
-    #storyOpen { background: #138A73; color: #fff; }
-    #storyGet { background: #111; color: #fff; }
+    #storyGet { background: #138A73; color: #fff; }
+    #storyOpen { background: none; color: var(--brand-dark); border: 2px solid var(--line, #C9D3D0); }
     #openStory button { background: none; color: var(--muted); }
     .join-line { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
     .join { display: inline-block; padding: 12px 24px; border-radius: 12px; background: #138A73; color: #fff; font-size: 18px; font-weight: 700; text-decoration: none; }
@@ -115,6 +115,7 @@
     #joinBox { width: min(92vw, 380px); padding: 22px; border: 0; border-radius: 18px; background: var(--bg); color: var(--text); text-align: center; }
     #joinBox::backdrop { background: rgba(0,0,0,.55); }
     #joinBox h2 { margin: 0 0 6px; font-size: 24px; }
+    #joinBox a.have { background: none; color: var(--brand-dark); border: 2px solid var(--line, #C9D3D0); }
     #joinBox p { margin: 0 0 16px; color: var(--muted); }
     #joinBox a, #joinBox button { display: block; width: 100%; margin: 10px 0 0; padding: 13px 16px; border: 0; border-radius: 12px; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
     #joinBox .go { background: #138A73; color: #fff; }
@@ -206,9 +207,9 @@
       <p class="by join-line"><a class="join" id="joinFree" href="get.html">Join free</a></p>
       <dialog id="joinBox" aria-labelledby="joinTitle">
         <h2 id="joinTitle">Join Pingster free</h2>
-        <p>Have Pingster on this phone? Open it and create your account. New here? Get the app first.</p>
-        <a class="go" id="joinOpen" href="pingster://?join=1">Open Pingster</a>
-        <a class="get" id="joinGet" href="get.html">Get Pingster free</a>
+        <p>Get the free app, then create your account.</p>
+        <a class="go" id="joinGet" href="get.html">Get Pingster free</a>
+        <a class="have" id="joinOpen" href="https://see.pingsterapp.com/join">I already have Pingster</a>
         <button type="button" id="joinClose">Close</button>
       </dialog>
       <script>
@@ -249,14 +250,13 @@
     <h2 id="storyName"></h2>
     <p id="storyWords"></p>
     <svg id="picCode" role="img" aria-label="Scan code to see this picture on your phone" shape-rendering="crispEdges"><path fill="#fff"/><path fill="#000"/></svg>
-    <a id="storyOpen" href="get.html">Open in Pingster</a>
     <a id="storyGet" href="get.html">Get Pingster free</a>
     <p class="free-note">Look around free. No sign-up needed.</p>
+    <a id="storyOpen" href="get.html">I already have Pingster</a>
     <button type="button" id="storyClose">Close</button>
   </dialog>
   <script>
     // Phones: open the photo in the app, or get the app. Computers: Pingster is only on phones, so say so.
-    // Always asks first, because a phone without Pingster shows an error for a pingster:// address.
     (function () {
       var ua = navigator.userAgent || '';
       var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -270,9 +270,9 @@
           e.preventDefault();
           document.getElementById('storyName').textContent = a.dataset.name;
           document.getElementById('storyWords').textContent = phone
-            ? 'Have Pingster already? Open it there. New here? Get the app, then come back and tap this again.'
+            ? 'See the picture and its story in the free app.'
             : "Point your phone's camera at this code to see it in Pingster.";
-          open.href = 'pingster://story/' + a.dataset.story;
+          open.href = 'https://see.pingsterapp.com/' + a.dataset.story; // opens the app, or a web page (never an error)
           open.style.display = get.style.display = phone ? '' : 'none';
           var pic = document.getElementById('picCode');
           pic.style.display = phone ? 'none' : '';
