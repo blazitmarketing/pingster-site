@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pingster for bird lovers</title>
+  <meta name="description" content="Pin your bird photos to the exact spot where you took them, and see what other people have spotted. Pingster is free.">
+  <meta property="og:title" content="Pingster for bird lovers">
+  <meta property="og:description" content="Spotted something? Pin it where you saw it.">
+  <meta property="og:image" content="https://pingsterapp.com/birds-hero.jpg">
+  <link rel="icon" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <style>
+    :root {
+      --brand: #1FB89A; --brand-dark: #138A73; --brand-light: #E8F7F3; --mint: #A8EAD9;
+      --text: #1B1F23; --muted: #5F6B76; --bg: #FFFFFF; --card: #F6F8FA; --border: #DDE3E8;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --text: #EEF2F4; --muted: #A9B4BD; --bg: #121619; --card: #1B2126; --brand-light: #16302A; --brand-dark: #5FD6BC; --border: #3A444C; --mint: #1E4A40; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    a { color: var(--brand-dark); }
+    .photos { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 250px 250px; gap: 6px; }
+    .photos figure { position: relative; margin: 0; overflow: hidden; background: #2A3A36; }
+    .photos img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .photos figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 30px 14px 10px; color: #fff; font-size: 14px; font-weight: 600;
+      background: linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.65)); }
+    .photos .lead { grid-row: 1 / 3; }
+    .photos .lead::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,16,14,.7) 0%, rgba(8,16,14,.4) 34%, rgba(8,16,14,0) 60%, rgba(10,25,22,.35) 100%); }
+    .title { position: absolute; z-index: 1; top: 0; left: 0; right: 0; padding: 32px 36px; color: #fff; }
+    .title .name { display: flex; align-items: center; gap: 12px; font-size: 26px; font-weight: 800; }
+    .title .name img { width: 54px; height: 54px; border-radius: 13px; }
+    h1 { font-size: 46px; line-height: 1.08; margin: 22px 0 10px; letter-spacing: -1px; max-width: 560px; text-wrap: balance; }
+    .slogan { font-size: 19px; font-weight: 600; margin: 0; max-width: 520px; }
+    .photos .lead figcaption { z-index: 1; background: none; padding-left: 36px; }
+    .get { text-align: center; padding: 0 16px 26px; color: #fff; background: linear-gradient(90deg, #138A73, #1C9A72); }
+    .soon { display: inline-flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 26px; }
+    .store { display: inline-flex; flex-direction: column; align-items: flex-start; min-width: 170px; background: #111; color: #fff;
+             padding: 8px 18px 9px; border-radius: 12px; text-decoration: none; text-align: left; border: 1px solid rgba(255,255,255,.35); }
+    .store .small { font-size: 11px; letter-spacing: .3px; opacity: .85; }
+    .store .name { font-size: 21px; font-weight: 700; line-height: 1.1; }
+    a.store:hover { background: #000; }
+    a.store.big { min-width: 260px; padding: 12px 26px 13px; align-items: center; text-align: center; box-shadow: 0 8px 22px rgba(0,0,0,.25); }
+    a.store.big .small { font-size: 13px; }
+    a.store.big .name { font-size: 28px; }
+    .other { margin: 12px 0 0; font-size: 15px; color: #fff; opacity: .95; }
+    .other a { color: #fff; font-weight: 700; }
+    .hidden { display: none; }
+    main { max-width: 960px; margin: 0 auto; padding: 40px 16px 24px; }
+    .intro { text-align: center; max-width: 640px; margin: 0 auto 32px; font-size: 19px; color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 22px; }
+    .card .big { font-size: 13px; font-weight: 800; letter-spacing: 1.5px; color: var(--brand-dark); }
+    .card h2 { font-size: 20px; margin: 4px 0 6px; }
+    .card p { margin: 0; color: var(--muted); font-size: 16px; }
+    .emoji { font-size: 30px; }
+    .safe { margin: 32px auto 0; max-width: 640px; text-align: center; background: var(--brand-light); border-radius: 16px; padding: 20px; }
+    footer { text-align: center; padding: 28px 16px 40px; color: var(--muted); font-size: 15px; }
+    footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: center; margin-bottom: 10px; }
+    .story { margin: 48px 0 0; }
+    .story h2, .why h2 { font-size: 30px; line-height: 1.15; margin: 0 0 8px; letter-spacing: -.4px; }
+    .story > p { margin: 0 0 20px; max-width: 700px; color: var(--muted); }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .steps figure { margin: 0; }
+    .steps img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; border-radius: 14px; }
+    .steps figcaption { margin-top: 8px; font-size: 16px; color: var(--muted); }
+    .steps b { display: block; color: var(--text); font-size: 18px; }
+    .why { margin: 48px 0 0; padding: 32px; background: var(--brand-light); border-radius: 18px; }
+    .why p { margin: 0 0 12px; max-width: 720px; }
+    .why .by { margin: 0; font-weight: 700; }
+    @media (max-width: 760px) {
+      .photos { grid-template-columns: repeat(4, 1fr); grid-template-rows: 300px 84px; gap: 4px; }
+      .photos .lead { grid-row: 1; grid-column: 1 / 5; }
+      .photos figure:not(.lead) figcaption { display: none; }
+      .title { padding: 20px; }
+      .photos .lead figcaption { padding-left: 20px; }
+      .title .name img { width: 44px; height: 44px; border-radius: 11px; }
+      h1 { font-size: 35px; margin: 18px 0 8px; }
+      .slogan { font-size: 17px; }
+      .steps { grid-template-columns: 1fr; }
+      .why { padding: 24px 20px; }
+    }
+    .birds { margin: 0 0 40px; }
+    .birds .steps { gap: 30px 16px; }
+    .bird { display: block; color: inherit; text-decoration: none; }
+    .bird .see { display: inline-block; margin-top: 10px; padding: 10px 18px; border-radius: 10px; background: #138A73; color: #fff; font-weight: 700; }
+    .bird:hover .see { background: #0F7461; }
+    .bird:focus-visible { outline: 3px solid var(--brand); outline-offset: 4px; border-radius: 14px; }
+    #openBird { width: min(92vw, 380px); padding: 22px; border: 0; border-radius: 18px; background: var(--bg); color: var(--text); text-align: center; }
+    #openBird::backdrop { background: rgba(0,0,0,.55); }
+    #openBird h2 { margin: 0 0 6px; font-size: 24px; }
+    #openBird p { margin: 0 0 16px; color: var(--muted); }
+    #openBird a, #openBird button { display: block; width: 100%; margin: 10px 0 0; padding: 13px 16px; border: 0; border-radius: 12px; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+    #birdOpen { background: #138A73; color: #fff; }
+    #birdGet { background: #111; color: #fff; }
+    #openBird button { background: none; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header class="photos">
+      <figure class="lead"><img src="birds-hero.jpg" alt="A tricolored heron opening its wings on the boardwalk rail">
+        <div class="title">
+          <div class="name"><img src="icon.png" alt="">Pingster</div>
+          <h1>Spotted something?</h1>
+          <p class="slogan">Pin it where you saw it.</p>
+        </div>
+        <figcaption>Tricolored heron, Green Cay Wetlands, Florida</figcaption></figure>
+      <figure><img src="birds-egret.jpg" alt="A great egret and its reflection in the water"><figcaption>Great egret</figcaption></figure>
+      <figure><img src="birds-anhinga.jpg" alt="An anhinga drying its wings"><figcaption>Anhinga</figcaption></figure>
+      <figure><img src="birds-gallinules.jpg" alt="Two common gallinules among the plants"><figcaption>Common gallinules</figcaption></figure>
+      <figure><img src="birds-coot.jpg" alt="An American coot swimming"><figcaption>American coot</figcaption></figure>
+  </header>
+  <section class="get">
+    <!-- Pingster went live on Google Play 2026-11-27. -->
+    <div class="soon">
+      <a class="store" id="appStore" href="https://apps.apple.com/us/app/pingster-photo-sharing-gps/id6836102845" aria-label="Download Pingster on the App Store">
+        <span class="small">Download on the</span><span class="name">App Store</span>
+      </a>
+      <a class="store" id="googlePlay" href="https://play.google.com/store/apps/details?id=com.pingsterapp.app" aria-label="Get Pingster on Google Play">
+        <span class="small">Get it on</span><span class="name">Google Play</span>
+      </a>
+    </div>
+    <p class="other hidden" id="otherStore"></p>
+    <script>
+      // On a phone, show just that phone's store, big (Nancy, 2026-12-02: fewer steps for ad visitors).
+      // The other store stays one small link below. Computers see both buttons as before.
+      (function () {
+        var ua = navigator.userAgent || '';
+        var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        var android = /Android/.test(ua);
+        if (!ios && !android) return;
+        var main = document.getElementById(ios ? 'appStore' : 'googlePlay');
+        var other = document.getElementById(ios ? 'googlePlay' : 'appStore');
+        main.classList.add('big');
+        other.style.display = 'none';
+        var note = document.getElementById('otherStore');
+        note.innerHTML = 'Free. Also on <a href="' + other.href + '">' + (ios ? 'Google Play' : 'the App Store') + '</a>.';
+        note.classList.remove('hidden');
+      })();
+    </script>
+  </section>
+
+  <main>
+    <p class="intro">Your bird photos get buried in your phone. On Pingster, they go on the map, right where you saw the bird.</p>
+    <section class="story birds">
+      <h2>Tap a bird to see it in Pingster</h2>
+      <p>These are on the map right now, at Green Cay Wetlands in Boynton Beach, Florida.</p>
+      <div class="steps">
+        <a class="bird" href="get.html" data-story="eb33ce4f-6eca-43cd-894b-7c5eaa4be6c1" data-name="Tricolored heron">
+          <figure><img src="birds-hero.jpg" alt="A tricolored heron opening its wings on the boardwalk rail" loading="lazy"><figcaption><b>Tricolored heron</b>Opening its wings on the boardwalk rail.<span class="see">See it in Pingster</span></figcaption></figure></a>
+        <a class="bird" href="get.html" data-story="f66b89bc-4cea-48a0-aa40-33e981d2bb3a" data-name="Great egret">
+          <figure><img src="birds-egret.jpg" alt="A great egret and its reflection in the water" loading="lazy"><figcaption><b>Great egret</b>With its reflection in the still water.<span class="see">See it in Pingster</span></figcaption></figure></a>
+        <a class="bird" href="get.html" data-story="bf695d9e-e22e-44c9-92d1-e7662ac1abe1" data-name="Anhinga">
+          <figure><img src="birds-anhinga.jpg" alt="An anhinga drying its wings" loading="lazy"><figcaption><b>Anhinga</b>Drying its wings in the sun.<span class="see">See it in Pingster</span></figcaption></figure></a>
+      </div>
+    </section>
+    <div class="grid">
+      <div class="card"><div class="emoji">📸</div><div class="big">SHARE</div><h2>Pin your sightings</h2><p>The egret at the pond, the hawk over the trail. Add a photo or short video and tell its story.</p></div>
+      <div class="card"><div class="emoji">🧭</div><div class="big">EXPLORE</div><h2>See what's near you</h2><p>Tap Animals in Nearby to see just the animal photos around you, from 1/4 mile to 50 miles away.</p><p style="margin-top:10px"><b>See some birds now:</b> open Pingster, tap Search, and type <b>#birds</b>.</p></div>
+      <div class="card"><div class="emoji">📍</div><div class="big">NAVIGATE</div><h2>Go and look</h2><p>One tap gives you directions to where the picture was taken.</p></div>
+    </div>
+    <section class="story">
+      <h2>From the boardwalk at Green Cay</h2>
+      <p>I took these at Green Cay Wetlands, Boynton Beach, Florida.</p>
+      <div class="steps">
+        <figure><img src="birds-heron.jpg" alt="A tricolored heron standing on the boardwalk rail" loading="lazy"><figcaption><b>Tricolored heron</b>Resting on the boardwalk rail, watching the marsh.</figcaption></figure>
+        <figure><img src="birds-egret-gallinule.jpg" alt="A great egret wading with a gallinule behind it" loading="lazy"><figcaption><b>Great egret</b>Wading in the shallows, with a gallinule right behind it.</figcaption></figure>
+        <figure><img src="birds-cormorant.jpg" alt="A double-crested cormorant on the boardwalk rail in the early morning" loading="lazy"><figcaption><b>Double-crested cormorant</b>A February morning, looking out over the water.</figcaption></figure>
+      </div>
+    </section>
+    <section class="why" id="pioneers">
+      <h2>Be one of the first 100</h2>
+      <p>The first 100 people to pin a spot become Pingster Pioneers. You get a title and number on your profile for good.</p>
+      <p><b>You can also add a custom link to your profile.</b> Send people to your bird club, your photo website, or your blog.</p>
+      <p class="by">Join free and pin one spot.</p>
+    </section>
+    <section class="why">
+      <h2>Why I created Pingster</h2>
+      <p>I love connecting with nature, and the beauty and serenity it brings us. I think we need to get away from counting followers and trying to get attention, and come back to what's really meaningful around us.</p>
+      <p>I want Pingster to get people away from the computer and out enjoying their lives.</p>
+      <p class="by">Nancy Shone, Founder</p>
+    </section>
+    <div class="safe" style="margin-bottom:16px"><b>Please be kind to the birds.</b> Keep your distance, and don't pin nests or rare birds that need to be left alone.</div>
+    <div class="safe" style="margin-top:0">Every new story and event is checked before it appears, and you can report or block anyone. Pingster is free, for people 13 and older.</div>
+  </main>
+
+  <footer>
+    <nav>
+      <a href="privacy.html">Privacy policy</a>
+      <a href="support.html">Help &amp; support</a>
+      <a href="delete-account.html">Delete your account</a>
+      <a href="mailto:support@pingsterapp.com">support@pingsterapp.com</a>
+    </nav>
+    © Pingster
+  </footer>
+  <dialog id="openBird" aria-labelledby="birdName">
+    <h2 id="birdName"></h2>
+    <p id="birdWords"></p>
+    <a id="birdOpen" href="get.html">Open in Pingster</a>
+    <a id="birdGet" href="get.html">Get Pingster free</a>
+    <button type="button" id="birdClose">Close</button>
+  </dialog>
+  <script>
+    // Phones: open the photo in the app, or get the app. Computers: Pingster is only on phones, so say so.
+    (function () {
+      var ua = navigator.userAgent || '';
+      var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      var phone = ios || /Android/.test(ua);
+      var box = document.getElementById('openBird');
+      if (!box.showModal) return; // very old browsers: the link goes to the "get Pingster" page
+      var open = document.getElementById('birdOpen'), get = document.getElementById('birdGet');
+      if (phone) get.href = document.getElementById(ios ? 'appStore' : 'googlePlay').href;
+      document.querySelectorAll('a.bird').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          e.preventDefault();
+          document.getElementById('birdName').textContent = a.dataset.name;
+          document.getElementById('birdWords').textContent = phone
+            ? 'Have Pingster already? Open this photo. New here? Get the app, then come back and tap this bird again.'
+            : 'Pingster is a phone app. Open pingsterapp.com/birds-test on your phone and tap this bird.';
+          open.href = 'pingster://story/' + a.dataset.story;
+          open.style.display = phone ? '' : 'none';
+          box.showModal();
+        });
+      });
+      document.getElementById('birdClose').addEventListener('click', function () { box.close(); });
+      box.addEventListener('click', function (e) { if (e.target === box) box.close(); });
+    })();
+  </script>
+</body>
+</html>
