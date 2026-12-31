@@ -341,10 +341,13 @@
     // The ad's address is pingsterapp.com/?from=ad#foxboro
     (function () {
       if (!/(^|\.)pingsterapp\.com$/.test(location.hostname) || navigator.webdriver || !window.fetch) return;
+      if (/facebookexternalhit|facebot|meta-external|googlebot|bingbot|crawler|spider/i.test(navigator.userAgent)) return;
       var from = /[?&]from=ad(&|$)/.test(location.search) ? 'ad' : 'other', done = {};
+      try { done = JSON.parse(sessionStorage.getItem('counted')) || {}; } catch (e) {} // a refresh doesn't count again
       function count(step) {
         if (done[step]) return; // once per visit
         done[step] = 1;
+        try { sessionStorage.setItem('counted', JSON.stringify(done)); } catch (e) {}
         fetch('https://xhtgeyegcwxutrlgspds.supabase.co/rest/v1/rpc/count_site', {
           method: 'POST', keepalive: true,
           headers: { 'Content-Type': 'application/json', apikey: 'sb_publishable_ETbgZy6oW5TjJ7UekNSDVw_7C72l1xK' },
@@ -371,5 +374,6 @@
       }, true);
     })();
   </script>
+  <script src="remember-photo.js"></script>
 </body>
 </html>
