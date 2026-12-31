@@ -774,7 +774,7 @@ async function uploadOne(it) {
     await uploadFile(thumb, small); sent.push(thumb);
     if (!it.parts) { try { it.parts = (await placeFor(it.lat, it.lng)).parts; } catch { /* town can be filled later */ } }
     it.note = 'Saving…'; renderStatus(it);
-    // Photo's own day (midday), never in the future; the database also checks this.
+    // Posted now, so it comes first in Recent (Nancy, 2026-12-30). The photo's own day is kept as the day it was taken.
     const when = it.day ? new Date(`${it.day}T12:00:00`) : null;
     const rows = await api('/rest/v1/posts?select=id', {
       method: 'POST', headers: { Prefer: 'return=representation' },
@@ -788,7 +788,7 @@ async function uploadOne(it) {
         place_name: it.title.trim().slice(0, 120) || null,
         description: it.desc.trim().slice(0, 2000) || null,
         hashtags: hashtagsIn(it.desc),
-        ...(when && when < new Date() ? { created_at: when.toISOString() } : {}),
+        ...(when && when < new Date() ? { taken_at: when.toISOString() } : {}),
       },
     });
     const postId = rows[0].id;
